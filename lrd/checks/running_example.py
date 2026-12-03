@@ -1,0 +1,193 @@
+"""v3 checks for the running example (cat, dog, fox, wolf): every number chapters 1 and 3 quote.
+
+The ids X1.* and X3.* are v3-only; phase 6 of PLAN.md renumbers all checks by v3 chapter.
+Each pass criterion compares against the value as printed in the thesis, at the printed
+precision, and also checks the underlying claim (fusion, exactness of the worst case) at
+solver precision.
+"""
+import numpy as np
+
+from . import SOLVER_TOL, TIE_MARGIN, Result, check
+from ..core import D, centre, dual, nrm
+from ..prob import entropy, kl
+from ..solver import saturation_radius, solve
+from ..worst_case import worst_case
+
+PHAT = np.array([.50, .25, .15, .10])
+MEMBERS = [1, 2, np.inf]
+
+
+@check('X1.1', 'chapter 1: the worked example (label smoothing, robust prediction, worst cases)',
+       'sec:intro-literal')
+def x1_1():
+    """Pass: label smoothing at 0.1 is (0.475, 0.25, 0.16, 0.115); the l1 member at eps = 0.1 is
+    (0.45, 0.25, 0.15, 0.15) to solver precision; the expected log-loss of predicting p_hat is
+    1.21 nats under p_hat and 1.288 in the worst case over the l1 ball (exact LP); the robust
+    prediction's worst case is 1.275 = H(x*) (exact LP), below 1.288."""
+    ls = 0.9 * PHAT + 0.1 / 4
+    xs = solve(PHAT, 0.1, np.inf)
+    nominal = float(PHAT @ -np.log(PHAT))
+    w_phat = worst_case(PHAT, -np.log(PHAT), 0.1, 1)
+    w_star = worst_case(PHAT, -np.log(xs), 0.1, 1)
+    ok = (np.allclose(ls, [.475, .25, .16, .115], atol=1e-12)
+          and np.abs(xs - [.45, .25, .15, .15]).max() < SOLVER_TOL
+          and round(nominal, 2) == 1.21 and round(w_phat, 3) == 1.288
+          and round(w_star, 3) == 1.275 and abs(w_star - entropy(xs)) < SOLVER_TOL and w_star < w_phat)
+    return Result(
+        passed=ok,
+        summary=f'nominal {nominal:.3f}, worst for p_hat {w_phat:.4f}, worst for x* {w_star:.4f} = H(x*) {entropy(xs):.4f}',
+        details=[f'label smoothing {ls}', f'x*(0.1, l1) {np.round(xs, 9)}'],
+        metrics=dict(nominal=nominal, worst_phat=w_phat, worst_star=w_star))
+
+
+def risk_curves(Ns=(64, 256, 1024), draws=1000, grid=np.geomspace(1e-4, 0.25, 41), r=2, seed=11):
+    """Fig 1.2's data: R(eps) = E KL(p || x*(eps)) on the running example, common random numbers
+    within each N, and the confidence radius E||p_hat - p||_{r*} from the same draws."""
+    p = PHAT
+    rng = np.random.default_rng(seed)
+    out = dict(Ns=list(Ns), grid=np.asarray(grid).tolist(), r=r, risk={}, cert={})
+    for N in Ns:
+        ph = rng.multinomial(N, p, size=draws) / N
+        out['cert'][N] = float(np.mean([nrm(q - p, dual(r)) for q in ph]))
+        out['risk'][N] = np.array([[kl(p, solve(q, float(e), r)) for e in grid] for q in ph]).mean(0).tolist()
+    return out
+
+
+def excess_at_cert(curves):
+    """Per N: the extra error at the confidence radius over the parabola-refined minimum (in %)."""
+    lg = np.log(curves['grid']); res = {}
+    for N in curves['Ns']:
+        risk = np.array(curves['risk'][N]); i = int(np.argmin(risk))
+        a, b, c = np.polyfit(lg[i - 1:i + 2], risk[i - 1:i + 2], 2)
+        lb = -b / (2 * a); best = float(np.polyval([a, b, c], lb))
+        res[N] = dict(best_eps=float(np.exp(lb)), cert=curves['cert'][N],
+                      extra_pct=100 * (float(np.interp(np.log(curves['cert'][N]), lg, risk)) / best - 1))
+    return res
+
+
+@check('X1.2', 'chapter 1: the confidence radius costs 39%, 55% and 72% extra error (Fig 1.2)',
+       'fig:intro-rate', slow=True)
+def x1_2():
+    """Pass: at N = 64, 256, 1024 (Euclidean member) the confidence radius lies right of the best
+    radius, its extra error rounds to 39, 55 and 72 percent, and it grows with N."""
+    ex = excess_at_cert(risk_curves())
+    pct = [round(ex[N]['extra_pct']) for N in (64, 256, 1024)]
+    ok = pct == [39, 55, 72] and all(ex[N]['cert'] > ex[N]['best_eps'] for N in ex)
+    return Result(passed=ok, summary=f'extra error at the confidence radius: {pct} % at N = 64, 256, 1024',
+                  details=[f'N={N}: best {v["best_eps"]:.4g}, confidence {v["cert"]:.4g}, extra {v["extra_pct"]:.1f}%'
+                           for N, v in ex.items()],
+                  metrics=ex)
+
+
+@check('X3.1', 'chapter 3: centres and penalty values on the running example (Table 3.1)', 'tab:landmarks')
+def x3_1():
+    """Pass: the printed centres (0.194, 0.208, 0.224) and penalties (2.12, 1.20, 0.80) for
+    r = 1, 2, inf, and each centre equals its closed form (median of the two middle entries in the
+    geometric sense for even n, geometric mean, geometric midrange) to 1e-12."""
+    lp = np.log(PHAT); s = np.sort(PHAT)
+    closed = {1: np.sqrt(s[1] * s[2]), 2: np.exp(lp.mean()), np.inf: np.sqrt(PHAT.max() * PHAT.min())}
+    cen = {r: float(np.exp(centre(lp, r))) for r in MEMBERS}
+    val = {r: float(D(lp, r)) for r in MEMBERS}
+    ok = ([round(cen[r], 3) for r in MEMBERS] == [0.194, 0.208, 0.224]
+          and [round(val[r], 2) for r in MEMBERS] == [2.12, 1.20, 0.80]
+          and all(abs(cen[r] - closed[r]) < 1e-12 for r in MEMBERS))
+    return Result(passed=ok,
+                  summary='centres ' + ', '.join(f'{cen[r]:.4f}' for r in MEMBERS)
+                          + '; penalties ' + ', '.join(f'{val[r]:.4f}' for r in MEMBERS),
+                  metrics=dict(centre=cen, penalty=val))
+
+
+@check('X3.2', 'chapter 3: the robust prediction on the running example, and its fusions (Table 3.3)',
+       'tab:moves')
+def x3_2():
+    """Pass: the printed saturation radii, and the predictions at 0.1 and 0.5 of saturation to within
+    half a unit of their last printed digit; at 0.5 the box fuses dog, fox and wolf and the l1 ball fuses fox and wolf (ties to
+    solver precision), while the Euclidean member's smallest gap stays above TIE_MARGIN."""
+    table = {1: (0.25, [.475, .225, .175, .125], [.375, .208, .208, .208]),
+             2: (0.31, [.477, .246, .159, .118], [.377, .244, .199, .179]),
+             np.inf: (0.50, [.475, .250, .150, .125], [.375, .250, .1875, .1875])}
+    # within half a unit of the last printed digit (0.1875 is printed to 4 decimals because it is exact)
+    near = lambda x, t: all(abs(a - b) <= 0.5 * 10.0 ** -len(f'{b}'.split('.')[1]) + 1e-12 for a, b in zip(x, t))
+    details, ok = [], True
+    xs_half = {}
+    for r in MEMBERS:
+        sat = saturation_radius(PHAT, r)
+        x1, x5 = solve(PHAT, 0.1 * sat, r), solve(PHAT, 0.5 * sat, r)
+        xs_half[r] = x5
+        row_ok = round(sat, 2) == table[r][0] and near(x1, table[r][1]) and near(x5, table[r][2])
+        ok &= row_ok
+        details.append(f'r={r}: sat {sat:.4f}; 0.1 {np.round(x1, 4)}; 0.5 {np.round(x5, 4)}; table ok={row_ok}')
+    fuse_box = np.ptp(xs_half[1][1:]) < SOLVER_TOL
+    fuse_l1 = abs(xs_half[np.inf][2] - xs_half[np.inf][3]) < SOLVER_TOL
+    gaps2 = np.diff(np.sort(xs_half[2])).min()
+    ok &= fuse_box and fuse_l1 and gaps2 > TIE_MARGIN
+    return Result(passed=bool(ok),
+                  summary=f'table reproduced; fusions box={fuse_box}, l1={fuse_l1}; Euclidean min gap {gaps2:.3f}',
+                  details=details)
+
+
+@check('X5.1', 'chapter 5: every CIFAR-10H number quoted, against the committed summary', 'sec:shr-real')
+def x5_1():
+    """Reads cifar10h/summary.json (written by cifar10h/analyze.py from the pre-registered run) and
+    checks each number chapter 5 prints, at its printed precision: the confidence-radius excess at
+    N = 64 and 256, the family-over-shrinkage ranges, the pre-registered (16-256) and post-hoc (16-128)
+    slopes, the l1-vs-add-one-half gain at N = 8, the Hausser-Strimmer infinite shares, and the box's P5
+    failure at N = 64 and 128."""
+    import json
+    from ..paths import CODE
+    S = json.load(open(CODE / 'cifar10h' / 'summary.json'))
+    D, U = S['D'], S['U']
+    names = ['r=1', 'r=2', 'r=inf']
+    i = lambda N: [8, 16, 32, 64, 128, 256].index(N)
+    ex64 = [round(100 * D[m]['excess_at_cert'][i(64)]) for m in names]
+    ex256 = [round(100 * D[m]['excess_at_cert'][i(256)]) for m in names]
+    ratio = {m: [D[m]['risk_star'][k] / D['shrink']['risk_star'][k] for k in range(6)] for m in names}
+    rng = [(round(min(ratio[m]), 3), round(max(ratio[m]), 3)) for m in names]
+    pre = [round(D[m]['slope_eps_star'], 2) for m in names]
+    post = [round(float(np.polyfit(np.log([16, 32, 64, 128]), np.log(D[m]['eps_star'][1:5]), 1)[0]), 2) for m in names]
+    kt8 = [r for r in D['P4']['r=inf vs kt'] if r['N'] == 8][0]['mean_diff']
+    hs_inf = [round(100 * D['hs']['share_infinite'][k]) for k in (0, 1)]
+    box_fail = [(round(1e3 * U['r=1']['eps_star'][i(N)], 2), round(1e3 * D['r=1']['eps_star'][i(N)], 2)) for N in (64, 128)]
+    ok = (ex64 == [293, 147, 90] and ex256 == [1194, 608, 411]
+          and rng == [(1.015, 1.082), (1.002, 1.022), (0.999, 1.026)]
+          and pre == [-1.79, -2.0, -2.1] and post == [-1.65, -1.54, -1.48]
+          and round(kt8, 2) == -0.12 and hs_inf == [18, 5]
+          and box_fail == [(2.0, 1.84), (0.48, 0.45)])
+    return Result(passed=bool(ok),
+                  summary=f'excess {ex64} / {ex256} %; ratios {rng}; slopes {pre} ({post}); l1-KT at 8 {kt8:.3f}; '
+                          f'HS infinite {hs_inf} %; box P5 {box_fail}')
+
+
+@check('X7.1', 'chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration',
+       'tab:guarantee')
+def x7_1():
+    """At a tenth of each member's saturation radius: the average and exact worst-case log-loss of
+    predicting p_hat and of the robust prediction, to the printed 3 decimals; the worst case equals the
+    bound (tight) for both, equals H(x*) for x*, and x* has the smaller worst case.  One-hot (cat label,
+    l1 ball, eps = 0.2): cat-first prediction tight at 0.712, dog-first exact 1.314 < bound 1.354."""
+    from ..core import D
+    table = {1: (0.025, 1.261, 1.215, 1.254), 2: (0.031, 1.245, 1.210, 1.243), np.inf: (0.050, 1.248, 1.211, 1.245)}
+    ok = True; details = []
+    nominal = float(PHAT @ -np.log(PHAT))
+    for r in MEMBERS:
+        eps = 0.1 * saturation_radius(PHAT, r); rs = dual(r)
+        xs = solve(PHAT, eps, r)
+        w_p = worst_case(PHAT, -np.log(PHAT), eps, rs); b_p = nominal + eps * D(-np.log(PHAT), r)
+        w_x = worst_case(PHAT, -np.log(xs), eps, rs); b_x = float(PHAT @ -np.log(xs)) + eps * D(-np.log(xs), r)
+        avg_x = float(PHAT @ -np.log(xs))
+        row = (round(eps, 3), round(w_p, 3), round(avg_x, 3), round(w_x, 3))
+        rok = (row == table[r] and abs(w_p - b_p) < SOLVER_TOL and abs(w_x - b_x) < SOLVER_TOL
+               and abs(w_x - entropy(xs)) < SOLVER_TOL and w_x < w_p and round(nominal, 3) == 1.208)
+        ok &= rok
+        details.append(f'r={r}: eps {eps:.5f}; p_hat avg {nominal:.5f} worst {w_p:.5f}; x* avg {avg_x:.5f} '
+                       f'worst {w_x:.5f}; ok={rok}')
+    e = np.eye(4)[0]
+    cat = np.array([.6, .2, .12, .08]); dog = np.array([.3, .45, .15, .10])
+    wc, bc = worst_case(e, -np.log(cat), 0.2, 1), -np.log(cat[0]) + 0.2 * D(-np.log(cat), np.inf)
+    wd, bd = worst_case(e, -np.log(dog), 0.2, 1), -np.log(dog[0]) + 0.2 * D(-np.log(dog), np.inf)
+    oh = (round(-np.log(cat[0]), 3) == 0.511 and round(wc, 3) == 0.712 and abs(wc - bc) < SOLVER_TOL
+          and round(-np.log(dog[0]), 3) == 1.204 and round(wd, 3) == 1.314 and round(bd, 3) == 1.354)
+    ok &= oh
+    details.append(f'one-hot: cat-first exact {wc:.4f} bound {bc:.4f}; dog-first exact {wd:.4f} bound {bd:.4f}; ok={oh}')
+    return Result(passed=bool(ok), summary='Table 7.1 and the one-hot illustration reproduced' if ok else 'mismatch',
+                  details=details)

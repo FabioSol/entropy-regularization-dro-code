@@ -1,0 +1,152 @@
+{
+ "passed": true,
+ "summary": "family beats oracle shrinkage by >2% in 0/18 cells; family*/shrink* in [0.986, 1.111]; Hausser-Strimmer / oracle shrinkage in [1.055, 1.622] where finite, infinite in 6/18 cells (single-class samples give intensity 0)",
+ "cells": [
+  {
+   "n": 4,
+   "alpha": 0.3,
+   "N": 8,
+   "ratio": 0.9931350646623925,
+   "hs_ratio": Infinity
+  },
+  {
+   "n": 4,
+   "alpha": 0.3,
+   "N": 32,
+   "ratio": 1.0198605975194528,
+   "hs_ratio": Infinity
+  },
+  {
+   "n": 4,
+   "alpha": 0.3,
+   "N": 128,
+   "ratio": 1.0071899833620979,
+   "hs_ratio": Infinity
+  },
+  {
+   "n": 4,
+   "alpha": 1.0,
+   "N": 8,
+   "ratio": 1.0647922843265871,
+   "hs_ratio": Infinity
+  },
+  {
+   "n": 4,
+   "alpha": 1.0,
+   "N": 32,
+   "ratio": 1.0269293056480473,
+   "hs_ratio": 1.2711624403187447
+  },
+  {
+   "n": 4,
+   "alpha": 1.0,
+   "N": 128,
+   "ratio": 1.0156751316350967,
+   "hs_ratio": 1.0672339136287334
+  },
+  {
+   "n": 4,
+   "alpha": 3.0,
+   "N": 8,
+   "ratio": 1.1107426346415348,
+   "hs_ratio": 1.622090503987714
+  },
+  {
+   "n": 4,
+   "alpha": 3.0,
+   "N": 32,
+   "ratio": 1.057665804097237,
+   "hs_ratio": 1.2772309123975258
+  },
+  {
+   "n": 4,
+   "alpha": 3.0,
+   "N": 128,
+   "ratio": 1.0029539871942228,
+   "hs_ratio": 1.0774756525880012
+  },
+  {
+   "n": 8,
+   "alpha": 0.3,
+   "N": 8,
+   "ratio": 1.0192440650354286,
+   "hs_ratio": Infinity
+  },
+  {
+   "n": 8,
+   "alpha": 0.3,
+   "N": 32,
+   "ratio": 1.0258582903036833,
+   "hs_ratio": Infinity
+  },
+  {
+   "n": 8,
+   "alpha": 0.3,
+   "N": 128,
+   "ratio": 1.0238894913315504,
+   "hs_ratio": 1.0859077508597232
+  },
+  {
+   "n": 8,
+   "alpha": 1.0,
+   "N": 8,
+   "ratio": 1.0474117674104002,
+   "hs_ratio": 1.2777460023947003
+  },
+  {
+   "n": 8,
+   "alpha": 1.0,
+   "N": 32,
+   "ratio": 1.0259839869981966,
+   "hs_ratio": 1.1411489492569886
+  },
+  {
+   "n": 8,
+   "alpha": 1.0,
+   "N": 128,
+   "ratio": 1.011467357016686,
+   "hs_ratio": 1.0548124377943093
+  },
+  {
+   "n": 8,
+   "alpha": 3.0,
+   "N": 8,
+   "ratio": 0.9855331320082473,
+   "hs_ratio": 1.2016109935961272
+  },
+  {
+   "n": 8,
+   "alpha": 3.0,
+   "N": 32,
+   "ratio": 1.0212120104822893,
+   "hs_ratio": 1.1494031447064368
+  },
+  {
+   "n": 8,
+   "alpha": 3.0,
+   "N": 128,
+   "ratio": 1.0132322152501156,
+   "hs_ratio": 1.0800998085236966
+  }
+ ],
+ "details": [
+  "n=4 a=0.3 N=  8: shrink*=0.1213 family*=0.1205 ratio=0.993 best_r=inf HS=inf",
+  "n=4 a=0.3 N= 32: shrink*=0.0362 family*=0.0369 ratio=1.020 best_r=2 HS=inf",
+  "n=4 a=0.3 N=128: shrink*=0.0095 family*=0.0096 ratio=1.007 best_r=1 HS=inf",
+  "n=4 a=1.0 N=  8: shrink*=0.1178 family*=0.1255 ratio=1.065 best_r=2 HS=inf",
+  "n=4 a=1.0 N= 32: shrink*=0.0404 family*=0.0415 ratio=1.027 best_r=2 HS=0.0514",
+  "n=4 a=1.0 N=128: shrink*=0.0117 family*=0.0119 ratio=1.016 best_r=2 HS=0.0125",
+  "n=4 a=3.0 N=  8: shrink*=0.0743 family*=0.0825 ratio=1.111 best_r=2 HS=0.1205",
+  "n=4 a=3.0 N= 32: shrink*=0.0304 family*=0.0322 ratio=1.058 best_r=2 HS=0.0388",
+  "n=4 a=3.0 N=128: shrink*=0.0101 family*=0.0101 ratio=1.003 best_r=2 HS=0.0109",
+  "n=8 a=0.3 N=  8: shrink*=0.2535 family*=0.2584 ratio=1.019 best_r=2 HS=inf",
+  "n=8 a=0.3 N= 32: shrink*=0.0760 family*=0.0780 ratio=1.026 best_r=2 HS=inf",
+  "n=8 a=0.3 N=128: shrink*=0.0232 family*=0.0238 ratio=1.024 best_r=2 HS=0.0252",
+  "n=8 a=1.0 N=  8: shrink*=0.1984 family*=0.2078 ratio=1.047 best_r=2 HS=0.2535",
+  "n=8 a=1.0 N= 32: shrink*=0.0769 family*=0.0789 ratio=1.026 best_r=2 HS=0.0878",
+  "n=8 a=1.0 N=128: shrink*=0.0240 family*=0.0243 ratio=1.011 best_r=2 HS=0.0254",
+  "n=8 a=3.0 N=  8: shrink*=0.1201 family*=0.1184 ratio=0.986 best_r=2 HS=0.1443",
+  "n=8 a=3.0 N= 32: shrink*=0.0608 family*=0.0621 ratio=1.021 best_r=2 HS=0.0699",
+  "n=8 a=3.0 N=128: shrink*=0.0240 family*=0.0243 ratio=1.013 best_r=2 HS=0.0259"
+ ]
+}

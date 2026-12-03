@@ -1,0 +1,125 @@
+# CIFAR-10H: results against the pre-registration
+
+Run 2026-11-24. `run.py` took 16 min on 8 processes and wrote `results.npz` (22 MB, not committed;
+rerun to regenerate). `analyze.py` produced `summary.json`. The pre-registration is commit a4081f9;
+the gate and the generator clarification are commit 81a7e96. Both came before the main run.
+
+Stratum D has 1211 images (top-class share below 0.9). Errors are KL(p ‖ x) in nats. The best
+radius ε* is one radius per stratum.
+
+## Verdicts
+
+| | prediction | verdict |
+|---|---|---|
+| P1 | in D, the best radius falls faster than 1/√N; the confidence radius falls like 1/√N | **supported**, all members |
+| P2 | the confidence radius costs ≥ 10% extra error at N = 64, more at 256 than at 16 | **supported**, all members |
+| P3 | no member beats oracle uniform shrinkage by more than 2% | **supported** |
+| P4 | exploratory: members at the practical confidence radius against KT and Hausser–Strimmer | see below |
+| P5 | near-unanimous images (U) need a smaller best radius than D at every N | **not supported** for r = 1 and r = 2; supported for r = ∞ |
+
+### P1. Scaling
+
+**Slopes of log ε* against log N, over N = 16 to 256, with 90% bootstrap intervals:**
+
+| member | best radius slope | interval | confidence radius slope |
+|---|---|---|---|
+| r = 1 | −1.79 | [−1.81, −1.77] | −0.503 |
+| r = 2 | −2.00 | [−2.02, −1.98] | −0.501 |
+| r = ∞ | −2.10 | [−2.24, −2.00] | −0.504 |
+
+**Censoring.** At N = 256 the best radius for r = 1 and r = 2 sits at the bottom of the grid,
+1e-4.
+- The true best radius is therefore at most 1e-4, so the true slope is at least as steep as the one
+  reported. That makes the verdict safe: the censoring runs in P1's favour.
+- The magnitude of the slope is not reliable.
+- **Post hoc (not pre-registered):** over the uncensored N = 16 to 128 the slopes are −1.65, −1.54
+  and −1.48 for r = 1, 2, ∞. These are still steeper than −1.
+
+**Why the slope is steeper than the theory's −1.** Real truths have zero classes, and the theorem
+does not cover them. Moving probability onto a class nobody votes for costs error at first order
+in ε, while the benefit is only of order ε/N. So the best radius collapses toward zero faster than
+1/N.
+
+### P2. Cost of the confidence radius
+
+In D, the extra error of each image's exact confidence radius over the best single radius:
+
+| N | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|
+| r = 1 | +63% | +106% | +178% | **+293%** | +532% | +1194% |
+| r = 2 | +34% | +54% | +89% | **+147%** | +267% | +608% |
+| r = ∞ | +14% | +26% | +49% | **+90%** | +176% | +411% |
+
+The cost is larger than on the synthetic four-class example (+39% to +72% at r = 2), and it grows
+with N in every member.
+
+**In U the picture differs at small N.** For near-unanimous images, each image's own confidence
+radius beats the single best radius, by up to 14% at N ≤ 32. The per-image rule adapts: a
+unanimous image gets a tiny radius. That advantage is gone by N = 64 (+26% for r = 2) and reverses
+strongly by N = 256 (+337%).
+
+### P3. Against tuned shrinkage
+
+The ratio of the member's error at its best radius to oracle shrinkage's error at its best β, in D:
+- r = 2: 1.022 to 1.002
+- r = ∞: 1.026 to 0.999
+- r = 1: 1.082 to 1.015
+
+No member beats shrinkage by more than 2%. The members are slightly worse at almost every N; the
+one exception, r = ∞ at N = 256, is ahead by 0.1%.
+
+### P4. Practical radius (exploratory)
+
+Paired differences in D, at the bootstrap confidence radius (c = 1). Positive means the member is
+worse.
+- **Against Hausser–Strimmer:** every member is worse at every N. All 90% intervals lie above zero,
+  with differences of +0.006 to +0.16 nats. This is computed on the draws where Hausser–Strimmer is
+  finite; it is infinite on 18% of draws at N = 8, 5% at N = 16, and none from N = 32 on.
+- **Against add-one-half (KT):**
+  - r = 1 and r = 2 are worse at every N.
+  - r = ∞ is better at N ≤ 32 (−0.12 nats at N = 8). Add-one-half spends probability on ten classes
+    when most truths use two or three. From N = 64 on, r = ∞ is worse.
+
+### P5. Strata (not supported)
+
+At N = 8, 16 and 32 the near-unanimous stratum needs a smaller radius, as predicted, in every
+member. From N = 64 on, the two strata's best radii are about equal for r = 1 and r = 2, with U
+slightly larger at N = 64 and 128, and both strata sit at the grid edge at N = 256. Only r = ∞ keeps
+the predicted order at every N.
+
+**Reading.** In both strata the best radius collapses toward zero once N is large, for the reason
+given under P1. So the difference between strata matters only at small N.
+
+## What this adds to the thesis
+
+On real human label distributions, both estimation answers hold, and more strongly than on
+synthetic sources:
+- **Q1.** The confidence radius is too large, and it costs 90% to 290% extra error at 64 labels.
+  The best radius falls faster than 1/N.
+- **Q2.** The family ties tuned shrinkage at best, and loses to Hausser–Strimmer at a practical
+  radius.
+
+Two findings were not predicted, and the thesis should state both:
+1. The best radius falls faster than 1/N, because real truths have zero classes. This is outside
+   the theorem.
+2. P5 failed beyond small samples.
+
+**Placement.** A section "On real labels" in chapter 5, or at the end of chapter 4, with one figure:
+risk curves in D at three sample sizes, in the style of Fig 1.2. For any panel where the best radius
+is censored, the caption must say so.
+
+## Erratum (2026-11-24, after an adversarial review)
+
+- **P5 for r = 2 was misdescribed above.** "U slightly larger at N = 64 and 128" holds for r = 1 only.
+  For r = 2, ε*_U < ε*_D at every N where the best radius is not censored (64: 0.0030 vs 0.0048;
+  128: 0.00079 vs 0.00122). The only "failure" is the tie at N = 256, where both strata sit at the
+  grid floor. The verdict stands: P5 is not supported as stated ("every N, every member"). But it
+  genuinely fails only for r = 1 at N = 64 and 128; for r = 2 it fails only through censoring.
+- **The thesis reports both slope ranges for P1:** the pre-registered N = 16 to 256 (−1.79, −2.00,
+  −2.10) and the post-hoc N = 16 to 128 (−1.65, −1.54, −1.48). It also states that the
+  pre-registered expectation (−1.3 to −0.8) was missed.
+- **Two caveats the thesis now states:**
+  - The design is semi-synthetic: the truths are real, the sampling is simulated, and N = 256
+    exceeds the ~51 actual votes.
+  - Zero-vote classes are zeros of the truth *as defined*, not necessarily true zeros. So the
+    faster-than-1/N finding partly reflects the definition of the truth.
