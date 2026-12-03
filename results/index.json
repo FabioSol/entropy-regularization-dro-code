@@ -1,0 +1,515 @@
+[
+ {
+  "thesis_id": "C1.1",
+  "registry_id": "X1.1",
+  "label": "sec:intro-literal",
+  "title": "chapter 1: the worked example (label smoothing, robust prediction, worst cases)",
+  "passed": true,
+  "summary": "nominal 1.208, worst for p_hat 1.2884, worst for x* 1.2750 = H(x*) 1.2750",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C1.2",
+  "registry_id": "X1.2",
+  "label": "fig:intro-rate",
+  "title": "chapter 1: the confidence radius costs 39%, 55% and 72% extra error (Fig 1.2)",
+  "passed": true,
+  "summary": "extra error at the confidence radius: [39, 55, 72] % at N = 64, 256, 1024",
+  "seconds": 95.9
+ },
+ {
+  "thesis_id": "C3.1",
+  "registry_id": "X3.1",
+  "label": "tab:landmarks",
+  "title": "chapter 3: centres and penalty values on the running example (Table 3.1)",
+  "passed": true,
+  "summary": "centres 0.1936, 0.2081, 0.2236; penalties 2.1203, 1.2026, 0.8047",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C3.2",
+  "registry_id": "V3.2",
+  "label": "eq:closedform",
+  "title": "closed form vs numerical minimisation",
+  "passed": true,
+  "summary": "max relative excess of D over numerical min = 2.39e-16 (want < 1e-9)",
+  "seconds": 0.4
+ },
+ {
+  "thesis_id": "C3.3",
+  "registry_id": "VB.1",
+  "label": "cor:subgrad",
+  "title": "the subgradient identities, including at the boundary",
+  "passed": true,
+  "summary": "failures none / 3000 per r;  max|sum g| = 5.0e-10",
+  "seconds": 3.2
+ },
+ {
+  "thesis_id": "C3.4",
+  "registry_id": "V3.4",
+  "label": "prop:wellposed",
+  "title": "uniqueness of the minimiser",
+  "passed": true,
+  "summary": "max spread across 6 restarts x 40 problems = 1.47e-08 (want < 1e-6)",
+  "seconds": 6.4
+ },
+ {
+  "thesis_id": "C3.5",
+  "registry_id": "V3.6",
+  "label": "prop:pathrelation",
+  "title": "the saturation radius and the distance to the nominal",
+  "passed": true,
+  "summary": "distance error below saturation 3.20e-09; freeze error above 1.73e-11",
+  "seconds": 0.2
+ },
+ {
+  "thesis_id": "C3.6",
+  "registry_id": "X3.2",
+  "label": "tab:moves",
+  "title": "chapter 3: the robust prediction on the running example, and its fusions (Table 3.3)",
+  "passed": true,
+  "summary": "table reproduced; fusions box=True, l1=True; Euclidean min gap 0.021",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C3.7",
+  "registry_id": "V4.7",
+  "label": "prop:nofusion",
+  "title": "no fusion in smooth balls; fusion at the kinked endpoints",
+  "passed": true,
+  "summary": "smooth balls: no fusion (min gap 2.9e-05); TV and l_inf fuse on 20/20 and 20/20",
+  "seconds": 3.2
+ },
+ {
+  "thesis_id": "C3.8",
+  "registry_id": "V3.7",
+  "label": "prop:selfcert",
+  "title": "the solution is self-certifying",
+  "passed": true,
+  "summary": "identity 4.1e-09 nats; no challenger beats x* (max gain 0.0e+00); no feasible point has higher entropy (max excess 4.1e-09)",
+  "seconds": 67.5
+ },
+ {
+  "thesis_id": "C3.9",
+  "registry_id": "V3.8",
+  "label": "fig:paths",
+  "title": "off the ray, members and relatives move in different directions",
+  "passed": true,
+  "summary": "eps->0 middle share: r_inf=0.0%, r_2=4.4%, label_smoothing=30.9%, confidence=53.5%; r=2 grows to 12% at eps=0.04",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C3.10",
+  "registry_id": "X3.3",
+  "label": "tab:names",
+  "title": "chapter 3: the parameter maps of the mapping table",
+  "passed": true,
+  "summary": "all mapping-table parameter maps verified",
+  "seconds": 0.4
+ },
+ {
+  "thesis_id": "C4.1",
+  "registry_id": "V6.1",
+  "label": "tab:kt",
+  "title": "the robust code loses to KT",
+  "passed": true,
+  "summary": "best of three beats KT in 6/18 at c=0.5, 4/18 at c=1.0, 2/18 at c=2.0; significant wins at c=1 per member: r=1: 2, r=2: 3, r=inf: 3",
+  "seconds": 70.0
+ },
+ {
+  "thesis_id": "C4.2",
+  "registry_id": "V6.1b",
+  "label": "sec:rate-coding",
+  "title": "the coding experiment, full design: the robust code loses to KT",
+  "passed": true,
+  "summary": "full design, c = 1: significant wins [7, 9, 8] (want [7, 9, 8]), losses [37, 32, 35] (want [37, 32, 35])",
+  "seconds": 1397.2
+ },
+ {
+  "thesis_id": "C4.3",
+  "registry_id": "V6.2",
+  "label": "prop:rate",
+  "title": "the rate constants c_r(p), two ways",
+  "passed": true,
+  "summary": "max relative difference 9.0e-11 over three sources and three members",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C4.4",
+  "registry_id": "V6.3",
+  "label": "prop:rate",
+  "title": "the rate constant from the derivatives at eps = 0",
+  "passed": true,
+  "summary": "c_N = a_N / 2b_N against c_r(p) at N = 8192: +0.010, -0.004, +0.004, +0.006, +0.002, -0.001",
+  "seconds": 98.2
+ },
+ {
+  "thesis_id": "C4.5",
+  "registry_id": "V6.4",
+  "label": "prop:rate",
+  "title": "the rate constant: N eps* converges to c_r(p)",
+  "passed": true,
+  "summary": "N eps* at N = 8192 against c_r(p): +2.8%, -4.7%, -1.2%, -3.2%, -1.5%, -0.3%",
+  "seconds": 2649.2
+ },
+ {
+  "thesis_id": "C4.6",
+  "registry_id": "V6.7",
+  "label": "fig:rateconst",
+  "title": "N eps*(N) approaches c_r(p), N = 16 to 8192",
+  "passed": true,
+  "summary": "N eps* at N = 8192 against c_r(p): +2.8%, -4.7%, -1.2%, -3.2%, -1.5%, -0.3%",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C4.7",
+  "registry_id": "V6.5",
+  "label": "sec:rate-coverage",
+  "title": "coverage: the risk-optimal ball stops containing the truth",
+  "passed": true,
+  "summary": "N = 16..1024: coverage at c_r/N falls to 0.000, 0.003, 0.000 (r = 1, 2, inf); at eps_cert 0.55, 0.55, 0.54",
+  "seconds": 1.1
+ },
+ {
+  "thesis_id": "C4.8",
+  "registry_id": "V6.12",
+  "label": "sec:rate-coverage",
+  "title": "the crossover sample size",
+  "passed": true,
+  "summary": "N_x <= 15.3 at every member (both sources); c_cert grounds sampling to 0.7%; certificate radius larger than risk-optimal above N_x",
+  "seconds": 2.5
+ },
+ {
+  "thesis_id": "C4.9",
+  "registry_id": "V6.9",
+  "label": "rem:local",
+  "title": "the local regime: near u the risk-optimal radius is N^{-1/2}",
+  "passed": true,
+  "summary": "slopes -0.63, -0.53, -0.52 (r = 1, 2, inf; want -0.5)",
+  "seconds": 578.8
+ },
+ {
+  "thesis_id": "C5.1",
+  "registry_id": "V6.10",
+  "label": "fig:geom",
+  "title": "the geometry adds nothing over shrinkage",
+  "passed": true,
+  "summary": "family beats oracle shrinkage by >2% in 0/18 cells; family*/shrink* in [0.986, 1.111]; Hausser-Strimmer / oracle shrinkage in [1.055, 1.622] where finite, infinite in 6/18 cells (single-class samples give intensity 0)",
+  "seconds": 3045.9
+ },
+ {
+  "thesis_id": "C5.2",
+  "registry_id": "V6.13",
+  "label": "sec:shr-plugin",
+  "title": "the plug-in rate rule does not beat KT",
+  "passed": true,
+  "summary": "plug-in eps=c_r(p_hat)/N vs KT: significant wins 5/18, 5/18, 3/18 (losses 6, 8, 6) at r=1,2,inf",
+  "seconds": 34.1
+ },
+ {
+  "thesis_id": "C5.3",
+  "registry_id": "V6.8",
+  "label": "sec:shr-where",
+  "title": "uniform shrinkage: the constant, and the reductions against the family",
+  "passed": true,
+  "summary": "corrected shrinkage constant confirmed; r = 2 beats shrinkage on (0.7, 0.11, 0.10, 0.09) only",
+  "seconds": 20.1
+ },
+ {
+  "thesis_id": "C5.4",
+  "registry_id": "X5.1",
+  "label": "sec:shr-real",
+  "title": "chapter 5: every CIFAR-10H number quoted, against the committed summary",
+  "passed": true,
+  "summary": "excess [293, 147, 90] / [1194, 608, 411] %; ratios [(1.015, 1.082), (1.002, 1.022), (0.999, 1.026)]; slopes [-1.79, -2.0, -2.1] ([-1.65, -1.54, -1.48]); l1-KT at 8 -0.124; HS infinite [18, 5] %; box P5 [(2.0, 1.84), (0.48, 0.45)]",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C6.1",
+  "registry_id": "V7.1",
+  "label": "eq:noise",
+  "title": "the label-noise identity, per-arm radii",
+  "passed": true,
+  "summary": "max identity residual = 1.1e-16",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C6.2",
+  "registry_id": "V7.2",
+  "label": "cor:noise",
+  "title": "the closed-form path on the e_k-u line",
+  "passed": true,
+  "summary": "max|solver - closed form| = 2.43e-09 over (n, rho) x 3 members x 4 radii; one-hot nominal (lam = 0): 3.16e-09 over n in {3, 5, 10} x 5 members x 6 radii",
+  "seconds": 0.6
+ },
+ {
+  "thesis_id": "C6.3",
+  "registry_id": "V7.3",
+  "label": "sec:lab-path",
+  "title": "the derivative sign (where the adversary sits)",
+  "passed": true,
+  "summary": "sign disagreements 0/4000; precondition fails on 49.4% of random x",
+  "seconds": 0.1
+ },
+ {
+  "thesis_id": "C6.4",
+  "registry_id": "V7.4",
+  "label": "sec:lab-sweep",
+  "title": "collapse: past an exact threshold the minimiser is W = 0",
+  "passed": true,
+  "summary": "past eps_c the minimiser is W = 0 (uniform predictions); the reported \"plateau\" 0.59 is the argmax of the optimiser's residue",
+  "seconds": 283.2
+ },
+ {
+  "thesis_id": "C6.5",
+  "registry_id": "V7.5",
+  "label": "tab:sweep",
+  "title": "the sweep: capacity control, not a certificate",
+  "passed": true,
+  "summary": "helps at rho = 0 ok, does not track ok, not special ok, collapse ok, inside the range ok, prototype ok",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C6.6",
+  "registry_id": "V7.6",
+  "label": "sec:lab-sweep",
+  "title": "the calibration overshoot depends on how the strength was chosen",
+  "passed": true,
+  "summary": "the accuracy rule overshoots (ECE/ll above the MLE, norm balls least); the log-loss rule shrinks it, reverses at rho=0, and stays below the coverage displacement (neither rule approaches it); blind ok, degrades ok, underconfident ok, ordered ok, log-loss helps ok, zero reversal ok, below displacement ok",
+  "seconds": 428.0
+ },
+ {
+  "thesis_id": "C6.7",
+  "registry_id": "V7.7",
+  "label": "tab:strengths",
+  "title": "the chosen strength sits below collapse and ignores the displacement",
+  "passed": true,
+  "summary": "eps* is below the exact collapse threshold (2-7x), the threshold shrinks with noise, and eps* does not match the coverage displacement; below_collapse ok, threshold_falls ok, not_coverage ok",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C6.8",
+  "registry_id": "V7.8",
+  "label": "tab:sweep",
+  "title": "MbLS (m = 0), a general-G member, is a distinct member below the box",
+  "passed": true,
+  "summary": "MbLS (m = 0), a non-norm general-G member, is a distinct member below the box (the gap growing with noise) that overshoots calibration like the norm-ball members; a real member ok, below the box ok, overshoots ok",
+  "seconds": 96.9
+ },
+ {
+  "thesis_id": "C6.9",
+  "registry_id": "V7.9",
+  "label": "tab:aniso",
+  "title": "a second setting: anisotropic classes dethrone the NAIVE prototype",
+  "passed": true,
+  "summary": "under anisotropy only the NAIVE prototype falls; a correctly specified generative rule (whitened prototype, LDA) still beats every discriminative arm, and the capacity-control and calibration-overshoot findings persist; naive prototype falls ok, generative wins ok, no member special ok, penalty helps ok, overshoots ok, bayes verified ok, mbls distinct ok",
+  "seconds": 461.6
+ },
+ {
+  "thesis_id": "C6.10",
+  "registry_id": "V7.10",
+  "label": "fig:sweep",
+  "title": "the frozen sweep reproduces: one cell against noise_sweep.json",
+  "passed": true,
+  "summary": "onehot rho=0.4 reruns to noise_sweep.json: val_star 0.0e+00 (<1e-12), eps_c 0.0e+00 (<1e-10), test_at_val 0.0e+00 (<2e-3)",
+  "seconds": 6877.7
+ },
+ {
+  "thesis_id": "C7.1",
+  "registry_id": "V5.1",
+  "label": "sec:guar-valid",
+  "title": "the bound is never below the truth",
+  "passed": true,
+  "summary": "1500 instances across r* in 1,2,inf: closed form below truth = 0, solver failures = 0, max gap = 5.168 nats",
+  "seconds": 0.9
+ },
+ {
+  "thesis_id": "C7.2",
+  "registry_id": "V5.3",
+  "label": "prop:tightness",
+  "title": "tightness criterion, generic regime",
+  "passed": true,
+  "summary": "off-diagonal (criterion disagrees with LP) = 0",
+  "seconds": 0.6
+ },
+ {
+  "thesis_id": "C7.3",
+  "registry_id": "V5.5",
+  "label": "prop:tightness",
+  "title": "distance to degeneracy on synthetic logits",
+  "passed": true,
+  "summary": "1st percentile distance >= 2.6e-03 (tie margin 1e-06)",
+  "seconds": 0.1
+ },
+ {
+  "thesis_id": "C7.4",
+  "registry_id": "V5.4",
+  "label": "prop:tightness",
+  "title": "tightness at r* = 2 vs certified KKT",
+  "passed": true,
+  "summary": "400/400 certified instances, criterion-vs-truth disagreements 0",
+  "seconds": 0.4
+ },
+ {
+  "thesis_id": "C7.5",
+  "registry_id": "X7.1",
+  "label": "tab:guarantee",
+  "title": "chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration",
+  "passed": true,
+  "summary": "Table 7.1 and the one-hot illustration reproduced",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C7.6",
+  "registry_id": "V5.6",
+  "label": "prop:onehot",
+  "title": "one-hot tightness equals correct classification",
+  "passed": true,
+  "summary": "660 instances, criterion-vs-LP disagreements 0; max|tightness rate - accuracy| at eps=1 = 0.0",
+  "seconds": 0.7
+ },
+ {
+  "thesis_id": "CA.1",
+  "registry_id": "V6.11",
+  "label": "lem:hessian",
+  "title": "the Hessian of D_r is bounded at a single centre coordinate",
+  "passed": true,
+  "summary": "grounded Laplacian vs finite diff 4.0e-08; single-coordinate max|H(D_r^r)| converges (rel change <= 0.02%); two tied coordinates blow up (32x), the case the lemma excludes",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "CA.2",
+  "registry_id": "V6.14",
+  "label": "lem:remainder",
+  "title": "the eps^3 remainder bounded generically; D_r regularity fails on the centre",
+  "passed": true,
+  "summary": "generic rho/eps^3 bounded (small/large ratios r1.5:1.22, r2.0:1.41, r2.5:1.49, r4.0:1.35); on the centre D_r loses C^4 (derivative growth r1.5:1378x, r2.5:79x, r3.5:136x; at r3.5 the 4th derivative, 3rd stays bounded)",
+  "seconds": 0.1
+ },
+ {
+  "thesis_id": "CA.3",
+  "registry_id": "V6.6",
+  "label": "sec:rate-onset",
+  "title": "the rate mismatch",
+  "passed": true,
+  "summary": "eps* slopes -1.29, -0.83, -1.20 (r = 1, 2, inf) vs certificate -0.50, -0.50, -0.50",
+  "seconds": 690.0
+ },
+ {
+  "thesis_id": "CB.1",
+  "registry_id": "V3.1",
+  "label": "cor:centre",
+  "title": "the r-centre equation",
+  "passed": true,
+  "summary": "max relative excess = 4.05e-13 (want < 1e-9)",
+  "seconds": 0.7
+ },
+ {
+  "thesis_id": "CB.2",
+  "registry_id": "V3.10",
+  "label": "prop:aitchison",
+  "title": "the Aitchison geodesic is the KL-ball path, not the r=2 path",
+  "passed": true,
+  "summary": "KL-ball path off the geodesic by 2.0e-07; r=2 path by up to 0.34; second coordinate r=2 -4.7e-05, geodesic +1.4e-03",
+  "seconds": 0.1
+ },
+ {
+  "thesis_id": "CB.3",
+  "registry_id": "V3.5",
+  "label": "obs:nonconvex",
+  "title": "D_r(log x) is not convex in x; F(zeta) is",
+  "passed": true,
+  "summary": "F convex (0 violations); D_r(log x) gaps +0.03 to +0.21",
+  "seconds": 1.0
+ },
+ {
+  "thesis_id": "CB.4",
+  "registry_id": "V4.1",
+  "label": "lem:barrier",
+  "title": "the barrier bound",
+  "passed": true,
+  "summary": "ratio 0.807 -> 0.988 (closed form to 0e+00); D_r < D_inf in 0 cases",
+  "seconds": 0.6
+ },
+ {
+  "thesis_id": "CB.5",
+  "registry_id": "V4.2",
+  "label": "sec:anat-endpoints",
+  "title": "the r = inf path is the Ho-Yeung maximum-entropy solution",
+  "passed": true,
+  "summary": "max|solver - Ho-Yeung| = 1.3e-08 over 994 (nominal, radius) pairs",
+  "seconds": 1.4
+ },
+ {
+  "thesis_id": "CB.6",
+  "registry_id": "V4.3",
+  "label": "sec:anat-endpoints",
+  "title": "the r = 1 path is the box-clip maximum-entropy solution",
+  "passed": true,
+  "summary": "max|solver - box clip| = 5.6e-09 over 987 (nominal, radius) pairs",
+  "seconds": 4.3
+ },
+ {
+  "thesis_id": "CB.7",
+  "registry_id": "V4.4",
+  "label": "prop:breakpoint",
+  "title": "the first breakpoint in closed form",
+  "passed": true,
+  "summary": "max|solver - closed form| = 5.97e-09 (want < 1e-7); eps1 <= eps_sat: True",
+  "seconds": 0.1
+ },
+ {
+  "thesis_id": "CB.8",
+  "registry_id": "V4.5",
+  "label": "prop:n3",
+  "title": "the n = 3 l1 path, both regimes",
+  "passed": true,
+  "summary": "max|solver - closed form| = 4.35e-09; max|sat_B1 - sat_case| = 1.1e-16",
+  "seconds": 0.1
+ },
+ {
+  "thesis_id": "CB.9",
+  "registry_id": "V4.6",
+  "label": "sec:anat-endpoints",
+  "title": "at n = 3 the endpoint members coincide",
+  "passed": true,
+  "summary": "n = 3: max|D_1 - 2 D_inf| = 8.9e-16 over 2000 vectors; max|x_1(eps) - x_inf(2 eps)| = 9.3e-09 over 1008 (nominal, radius) pairs; n = 4: max|D_1 - 2 D_inf| = 3.39",
+  "seconds": 2.1
+ },
+ {
+  "thesis_id": "CB.10",
+  "registry_id": "V5.2",
+  "label": "sec:anat-face",
+  "title": "tightness, tied regime: the criterion is existential",
+  "passed": true,
+  "summary": "face test exact (off-diagonal 0); canonical vertex misses 102/400",
+  "seconds": 0.3
+ },
+ {
+  "thesis_id": "CB.11",
+  "registry_id": "V3.9",
+  "label": "prop:generalG",
+  "title": "the keystone construction transfers to a general sum-zero set G",
+  "passed": true,
+  "summary": "general-G path relation 2.2e-08, gauge=radius 7.2e-08, saturation 6.7e-16 on MbLS and contamination sets",
+  "seconds": 1.3
+ },
+ {
+  "thesis_id": "CB.12",
+  "registry_id": "V5.7",
+  "label": "prop:generalG",
+  "title": "MbLS (m=0) one-hot tightness equals accuracy",
+  "passed": true,
+  "summary": "tightness rate = accuracy = 86/400; criterion vs LP 0 disagreements; one-hot path = label smoothing to 2e-08",
+  "seconds": 1.7
+ },
+ {
+  "thesis_id": "CC.1",
+  "registry_id": "VA.1",
+  "label": "app:kkt",
+  "title": "certified KKT ground truth at r* = 2",
+  "passed": true,
+  "summary": "certificate failures 0/400, below-SLSQP 0, max(KKT - SLSQP) 8.84e-14",
+  "seconds": 1.6
+ }
+]

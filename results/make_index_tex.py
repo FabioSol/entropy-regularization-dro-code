@@ -71,7 +71,7 @@ DESC = {
 if __name__ == '__main__':
     rows = json.load(open('results/index.json'))
     assert set(DESC) == {r['thesis_id'] for r in rows}, 'description list out of sync with ids.py'
-    out = [r'\begin{longtable}{@{}lp{6.4cm}ll@{}}',
+    out = [r'\begin{longtable}{@{}lp{5.3cm}ll@{}}',
            r'  \caption[Verification index.]{Verification index. Each check reproduces the claim at the location',
            r'    given, with fixed seeds and a pass criterion stated in the code.\label{tab:index}}\\',
            r'  \toprule check & what is verified & where & result \\ \midrule \endfirsthead',
