@@ -123,3 +123,42 @@ is censored, the caption must say so.
     exceeds the ~51 actual votes.
   - Zero-vote classes are zeros of the truth *as defined*, not necessarily true zeros. So the
     faster-than-1/N finding partly reflects the definition of the truth.
+
+## Sensitivity analysis (2026-12-04, exploratory, not pre-registered)
+
+Asked for by an external review: the vote-share truth has zero classes, which Proposition 4.1
+excludes, and the best radius at N = 256 was censored at the grid floor. `sensitivity.py` reruns the
+study on the same images with the radius and shrinkage grids extended to 1e-7 (43 points) and four
+truths. The vote-share truth reuses the pre-registered draws exactly; the others are drawn the same
+way. The bootstrap radius (P4) is not recomputed. Output: `sensitivity.json`. About 11 min per truth
+on 8 processes.
+
+| truth | definition |
+|---|---|
+| votes | vote shares, as pre-registered |
+| a=0.1, a=0.5 | (c + a) / (votes + 10 a): a flat tail of equal small probabilities on classes without votes |
+| conf | (c + 5 m_k) / (votes + 5), m_k the mean vote profile of all images whose top class is k: the tail follows annotator confusions |
+
+**Stratum D (1211 images), box / Euclidean / l1 (code r = 1, 2, inf):**
+
+| truth | slope of ε*, N = 16-256 | coverage excess at N = 64 | best member / oracle shrinkage, range over N |
+|---|---|---|---|
+| votes | −2.22, −2.16, −2.10 | +293%, +147%, +90% | 1.001-1.082, 1.000-1.022, 0.999-1.026 |
+| a=0.1 | −0.83, −0.70, −0.69 | +271%, +116%, +80% | 0.890-1.068, 0.922-1.013, 0.878-1.037 |
+| a=0.5 | −0.61, −0.56, −0.61 | +185%, +50%, +54% | 0.765-1.026, 0.820-0.975, 0.719-1.074 |
+| conf | −1.32, −1.23, −1.19 | +283%, +137%, +85% | 1.022-1.085, 1.004-1.021, 1.004-1.031 |
+
+In stratum U the flat tails favor the members more (ratio down to 0.363 for the box at a=0.5); with
+the confusion tail U's ratios lie in 0.977-1.050.
+
+**Readings.**
+- Extended grid, vote truth: no censoring remains. At N = 256 the coverage excess is +1226% (box)
+  and +610% (Euclidean), against the censored +1194% and +608%. For P5, the Euclidean member at
+  N = 256 now fails too (U 6.57e-5 vs D 5.62e-5); the tie reported in the erratum was censoring.
+- P2 (coverage radius too large) holds under every truth: +50% to +293% at N = 64 in D.
+- P1's faster-than-1/N slope is a property of the zero-class truth. With positive tails the slope is
+  −1.2 to −1.3 (confusion tail) or −0.6 to −0.8 (flat tail; N ≤ 256 is far from the asymptotic
+  regime N ≫ 1/min p).
+- P3 holds for the vote and confusion truths and fails for flat tails, where the members beat tuned
+  shrinkage by up to 28% in D and 64% in U. A flat tail matches the box and l1 estimators, which
+  raise every unseen class to a common floor and take mass from the largest classes.

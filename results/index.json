@@ -225,6 +225,24 @@
   "seconds": 0.0
  },
  {
+  "thesis_id": "C5.5",
+  "registry_id": "X5.2",
+  "label": "sec:shr-real",
+  "title": "chapter 5: the CIFAR-10H sensitivity numbers, against the committed sensitivity.json",
+  "passed": true,
+  "summary": "votes slopes [-2.22, -2.16, -2.1], excess@256 [1226, 610] %, P5 r=2 (6.6, 5.6); coverage excess at 64 50-293 %; conf ratios (1.004, 1.085), slopes [-1.32, -1.23, -1.19]; flat-tail gains {'D': 28, 'U': 64} %, slopes -0.83 to -0.56",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C5.6",
+  "registry_id": "X5.3",
+  "label": "sec:shr-oracle",
+  "title": "chapter 5: the oracle comparison on a finer grid, against the committed v6_10_fine.json",
+  "passed": true,
+  "summary": "finer grid: wins over 2% 0/18, ratio in (1.004, 1.113), edge minima False",
+  "seconds": 0.0
+ },
+ {
   "thesis_id": "C6.1",
   "registry_id": "V7.1",
   "label": "eq:noise",

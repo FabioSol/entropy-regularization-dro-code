@@ -158,6 +158,55 @@ def x5_1():
                           f'HS infinite {hs_inf} %; box P5 {box_fail}')
 
 
+
+@check('X5.2', 'chapter 5: the CIFAR-10H sensitivity numbers, against the committed sensitivity.json',
+       'sec:shr-real')
+def x5_2():
+    """Reads cifar10h/sensitivity.json (written by cifar10h/sensitivity.py; exploratory, not
+    pre-registered) and checks each number chapter 5 prints from it, at its printed precision: the
+    extended-grid slopes and N = 256 excess for the vote truth, the Euclidean P5 failure at N = 256,
+    the coverage excess range at N = 64 over all truths, the confusion-tail ratio range and slopes, and
+    the flat-tail gains and slope range."""
+    import json
+    from ..paths import CODE
+    S = json.load(open(CODE / 'cifar10h' / 'sensitivity.json'))
+    names = ['r=1', 'r=2', 'r=inf']
+    truths = ['votes', 'a=0.1', 'a=0.5', 'conf']
+    V, Cf = S['votes'], S['conf']
+    slopes_v = [round(V['D'][m]['slope_16_256'], 2) for m in names]
+    ex256 = [round(100 * V['D'][m]['excess_at_cert'][5]) for m in names[:2]]
+    p5 = (round(1e5 * V['U']['r=2']['eps_star'][5], 1), round(1e5 * V['D']['r=2']['eps_star'][5], 1))
+    ex64 = [100 * S[t]['D'][m]['excess_at_cert'][3] for t in truths for m in names]
+    conf_rng = (round(min(min(Cf['D'][m]['ratio_to_shrink']) for m in names), 3),
+                round(max(max(Cf['D'][m]['ratio_to_shrink']) for m in names), 3))
+    conf_sl = [round(Cf['D'][m]['slope_16_256'], 2) for m in names]
+    flat = ['a=0.1', 'a=0.5']
+    gain = {st: round(100 * (1 - min(min(S[t][st][m]['ratio_to_shrink']) for t in flat for m in names)))
+            for st in ('D', 'U')}
+    fsl = [S[t]['D'][m]['slope_16_256'] for t in flat for m in names]
+    ok = (slopes_v == [-2.22, -2.16, -2.1] and ex256 == [1226, 610] and p5 == (6.6, 5.6)
+          and (round(min(ex64)), round(max(ex64))) == (50, 293) and conf_rng == (1.004, 1.085)
+          and conf_sl == [-1.32, -1.23, -1.19] and gain == dict(D=28, U=64)
+          and (round(min(fsl), 2), round(max(fsl), 2)) == (-0.83, -0.56))
+    return Result(passed=bool(ok),
+                  summary=f'votes slopes {slopes_v}, excess@256 {ex256} %, P5 r=2 {p5}; coverage excess at 64 '
+                          f'{min(ex64):.0f}-{max(ex64):.0f} %; conf ratios {conf_rng}, slopes {conf_sl}; flat-tail '
+                          f'gains {gain} %, slopes {min(fsl):.2f} to {max(fsl):.2f}')
+
+
+@check('X5.3', 'chapter 5: the oracle comparison on a finer grid, against the committed v6_10_fine.json',
+       'sec:shr-oracle')
+def x5_3():
+    """Reads results/v6_10_fine.json (written by results/run_v6_10_fine.py) and checks the numbers
+    chapter 5 prints: no setting below 0.98, the ratio range 1.004 to 1.113, no optimum on a grid edge."""
+    import json
+    from ..paths import CODE
+    F = json.load(open(CODE / 'results' / 'v6_10_fine.json'))
+    rng = (round(F['ratio_min'], 3), round(F['ratio_max'], 3))
+    ok = F['wins_over_2pct'] == 0 and rng == (1.004, 1.113) and not F['any_edge'] and len(F['cells']) == 18
+    return Result(passed=bool(ok), summary=f"finer grid: wins over 2% {F['wins_over_2pct']}/18, ratio in {rng}, "
+                                           f"edge minima {F['any_edge']}")
+
 @check('X7.1', 'chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration',
        'tab:guarantee')
 def x7_1():
