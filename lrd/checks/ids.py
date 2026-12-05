@@ -5,7 +5,10 @@ cites the v3 IDs below, numbered by the chapter whose claim each check backs: C<
 CA/CB/CC for Appendices A-C. Each entry is (thesis_id, registry_id, label of the claim in the thesis).
 
 Checks not listed back content cut from v2 (V3.3 non-monotone center, V4.8 gap decay, V4.9 near-endpoint
-gap) or are internal consistency tests (VB.2); they stay in the code and the test suite.
+gap), content cut from v3 in the scope pass of 2026-12-05 (V7.9 anisotropic classes and the prototype
+rule, V3.10 Aitchison identity, V4.4 first breakpoints, V4.5 three-class path, V5.2 tightness under
+ties; formerly C6.9, CB.2, CB.7, CB.8, CB.10), or are internal consistency tests (VB.2); they stay in
+the code and the test suite.
 
     from lrd.checks.ids import run
     run('C4.3')          # runs registry check V6.2
@@ -45,6 +48,7 @@ THESIS_IDS = [
     ('C5.5', 'X5.2', 'sec:shr-real'),
     ('C5.6', 'X5.3', 'sec:shr-oracle'),
     ('C5.7', 'X5.4', 'sec:shr-real'),
+    ('C5.8', 'X5.5', 'sec:shr-real'),
     # Chapter 6
     ('C6.1', 'V7.1', 'eq:noise'),
     ('C6.2', 'V7.2', 'cor:noise'),
@@ -54,7 +58,6 @@ THESIS_IDS = [
     ('C6.6', 'V7.6', 'sec:lab-sweep'),
     ('C6.7', 'V7.7', 'tab:strengths'),
     ('C6.8', 'V7.8', 'tab:sweep'),
-    ('C6.9', 'V7.9', 'tab:aniso'),
     ('C6.10', 'V7.10', 'fig:sweep'),
     # Chapter 7
     ('C7.1', 'V5.1', 'sec:guar-valid'),
@@ -69,15 +72,11 @@ THESIS_IDS = [
     ('CA.3', 'V6.6', 'sec:rate-onset'),
     # Appendix B
     ('CB.1', 'V3.1', 'cor:centre'),
-    ('CB.2', 'V3.10', 'prop:aitchison'),
     ('CB.3', 'V3.5', 'obs:nonconvex'),
     ('CB.4', 'V4.1', 'lem:barrier'),
     ('CB.5', 'V4.2', 'sec:anat-endpoints'),
     ('CB.6', 'V4.3', 'sec:anat-endpoints'),
-    ('CB.7', 'V4.4', 'prop:breakpoint'),
-    ('CB.8', 'V4.5', 'prop:n3'),
     ('CB.9', 'V4.6', 'sec:anat-endpoints'),
-    ('CB.10', 'V5.2', 'sec:anat-face'),
     ('CB.11', 'V3.9', 'prop:generalG'),
     ('CB.12', 'V5.7', 'prop:generalG'),
     # Appendix C

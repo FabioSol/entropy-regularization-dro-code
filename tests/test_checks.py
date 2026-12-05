@@ -21,7 +21,7 @@ def test_registry_covers_appendix_c():
     expected = ({f'V3.{i}' for i in range(1, 11)} | {f'V4.{i}' for i in range(1, 10)}
                 | {f'V5.{i}' for i in range(1, 8)} | {f'V6.{i}' for i in range(1, 15)} | {'V6.1b'}
                 | {f'V7.{i}' for i in range(1, 11)} | {'VA.1', 'VB.1', 'VB.2'}
-                | {'X1.1', 'X1.2', 'X3.1', 'X3.2', 'X3.3', 'X5.1', 'X5.2', 'X5.3', 'X5.4', 'X7.1'})   # v3 running-example checks
+                | {'X1.1', 'X1.2', 'X3.1', 'X3.2', 'X3.3', 'X5.1', 'X5.2', 'X5.3', 'X5.4', 'X5.5', 'X7.1'})   # v3 running-example checks
     assert set(REGISTRY) == expected
 
 

@@ -7,13 +7,15 @@ Two changes to the main run, both asked for by an external review:
     0.5 pseudo-votes per class, which have no zero classes and so meet the theorem's assumption, and
     a third ('conf') that adds five pseudo-votes spread like the average vote profile of all images
     with the same top class, so that the tail follows how annotators actually confuse classes instead
-    of being flat.
+    of being flat.  'conftail=m' (added 2026-12-05) puts m pseudo-votes on the unvoted classes only,
+    in the confusion shape, with m near the tail mass that best predicts held-out votes
+    (lrd.cifar_tail), since the 'conf' truth's tail turned out to be far lighter than that.
 
 The images (strata D and U) are those of the main run.  For each truth the training draws come from
 default_rng(2026), iterated image -> N -> draw as in run.py, so the vote-share truth reuses the
 pre-registered draws exactly.  The bootstrap radius (P4) is not recomputed.
 
-Run from the repository root:  PYTHONPATH=. python cifar10h/sensitivity.py      (writes cifar10h/sensitivity.json)
+Run from the repository root:  python cifar10h/sensitivity.py      (writes cifar10h/sensitivity.json)
 """
 import json
 import sys
@@ -30,7 +32,8 @@ from run import MEMBERS, N_CLASSES, NS, DRAWS, MC, mean_norm, robust  # noqa: E4
 
 GRID = np.geomspace(1e-7, 1.0, 43)              # six points per decade, as in the main run
 BETAS = np.geomspace(1e-7, 1.0, 43)
-TRUTHS = {'votes': 0.0, 'a=0.1': 0.1, 'a=0.5': 0.5, 'conf': 'conf'}
+TRUTHS = {'votes': 0.0, 'a=0.1': 0.1, 'a=0.5': 0.5, 'conf': 'conf',
+          'conftail=0.9': ('conftail', 0.9), 'conftail=1.8': ('conftail', 1.8)}
 NAMES = ['r=1', 'r=2', 'r=inf']
 SLOPE_NS = [16, 32, 64, 128, 256]
 
@@ -116,6 +119,11 @@ if __name__ == '__main__':
         a = TRUTHS[name]
         if a == 'conf':
             P = (C + 5.0 * prof[np.argmax(C, 1)]) / (C.sum(1, keepdims=True) + 5.0)
+        elif isinstance(a, tuple):                   # m pseudo-votes on the unvoted classes only,
+            w = np.where(C == 0, prof[np.argmax(C, 1)], 0.0)        # spread in the confusion shape
+            tot = w.sum(1, keepdims=True)
+            w = np.divide(w, tot, out=np.zeros_like(w), where=tot > 0)
+            P = (C + a[1] * w) / (C.sum(1, keepdims=True) + a[1] * (tot > 0))
         else:
             P = (C + a) / (C.sum(1, keepdims=True) + N_CLASSES * a)
         g = np.random.default_rng(2026)

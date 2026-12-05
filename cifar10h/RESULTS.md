@@ -179,3 +179,31 @@ classes with no vote in A. Output: `tail_check.json`; check X5.4 (C5.7) recomput
 The tuned tail mass is about 0.9 votes (D) and 0.3 (U) out of ~25. The votes favor a tail that
 follows the confusions, under which P3 holds on D. They do not validate the exact confusion truth of
 `sensitivity.py`, which also spreads its pseudo-votes over the voted classes.
+
+## The family under the estimated tail (2026-12-05, exploratory)
+
+A review noticed that the `conf` truth of the sensitivity analysis carries a tail of about 0.2% of the
+probability, a tenth of the mass that best predicts held-out votes (`tail_check.py`: about 0.9
+pseudo-votes; 1.7% of the probability on the disagreement images, against a Good-Turing estimate of
+1.9%). The flat-versus-confusion contrast above was therefore mainly a contrast in mass.
+`sensitivity.py` adds `conftail=0.9` (central, fixed by the held-out votes before any comparison of DRO
+with shrinkage) and `conftail=1.8` (upper scenario), m pseudo-votes on the unvoted classes only, in the
+confusion shape. `tail_main.py` reruns both with per-image results kept, for 90% intervals over images
+and a practical comparison. Output: `tail_main.json`; check X5.5 (C5.8).
+
+Stratum D, m = 0.9, Euclidean member (best member at every N) over oracle shrinkage:
+
+| N | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|
+| ratio | 1.011 | 0.992 | 0.976 | 0.965 | 0.963 | 0.959 |
+| 90% interval | [1.006, 1.016] | [0.987, 0.998] | [0.972, 0.980] | [0.961, 0.968] | [0.959, 0.967] | [0.956, 0.963] |
+
+- **P3 fails under this truth** from N = 32 on (Euclidean ~4% better; up to 6.1% at m = 1.8). In U the
+  best member gains up to 9.8%, but Good-Turing supports a lighter tail there (1.1% vs the assumed 1.7%).
+- **Practical:** with radius and weight cross-fitted over images (chosen on one half, scored on the
+  other, 50 halvings), the Euclidean member still beats shrinkage (0.958 at N = 256), and both beat
+  add-one-half (ratio 0.60-0.92) and Hausser-Strimmer (0.72-0.85). Each image's bootstrap coverage
+  radius still loses to both.
+- **Slopes** of ε* are −0.94, −0.78, −0.80 (box, Euclidean, l1), inside the expected range; this does
+  not turn the pre-registered miss into a hit.
+- Results at N = 128 and 256 exceed the ~51 votes behind each truth and rest most on the tail assumption.

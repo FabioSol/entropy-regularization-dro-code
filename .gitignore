@@ -7,3 +7,4 @@ __pycache__/
 figures/
 cifar10h/results.npz
 results/appD_index.tex
+cifar10h/tail_main_m*.npz

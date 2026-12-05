@@ -248,8 +248,17 @@
   "label": "sec:shr-real",
   "title": "chapter 5: held-out CIFAR-10H votes favor a confusion tail over a flat one, recomputed",
   "passed": true,
-  "summary": "per-vote probability ratio confusion/flat on unseen classes {'D': 1.4, 'U': 1.7}; confusion wins (shape, tuned tail) {'D': (20, 20), 'U': (20, 20)} of 20 splits",
-  "seconds": 3.0
+  "summary": "per-vote probability ratio confusion/flat {'D': (1.41, [1.34, 1.49]), 'U': (1.67, [1.62, 1.72])}; tuned mass (D) 0.91; confusion wins {'D': (20, 20), 'U': (20, 20)} of 20 splits",
+  "seconds": 3.1
+ },
+ {
+  "thesis_id": "C5.8",
+  "registry_id": "X5.5",
+  "label": "sec:shr-real",
+  "title": "chapter 5: the family under the tail estimated from held-out votes, against tail_main.json",
+  "passed": true,
+  "summary": "Euclidean best at every N True; ratios (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]); cross-fitted True; bootstrap radius loses True; shares (1.7, 1.9, 1.1) %; upper 6.1 %; near-unanimous 9.8 %; slopes [-0.94, -0.78, -0.8]",
+  "seconds": 0.0
  },
  {
   "thesis_id": "C6.1",
@@ -322,15 +331,6 @@
   "passed": true,
   "summary": "MbLS (m = 0), a non-norm general-G member, is a distinct member below the box (the gap growing with noise) that overshoots calibration like the norm-ball members; a real member ok, below the box ok, overshoots ok",
   "seconds": 96.9
- },
- {
-  "thesis_id": "C6.9",
-  "registry_id": "V7.9",
-  "label": "tab:aniso",
-  "title": "a second setting: anisotropic classes dethrone the NAIVE prototype",
-  "passed": true,
-  "summary": "under anisotropy only the NAIVE prototype falls; a correctly specified generative rule (whitened prototype, LDA) still beats every discriminative arm, and the capacity-control and calibration-overshoot findings persist; naive prototype falls ok, generative wins ok, no member special ok, penalty helps ok, overshoots ok, bayes verified ok, mbls distinct ok",
-  "seconds": 461.6
  },
  {
   "thesis_id": "C6.10",
@@ -432,15 +432,6 @@
   "seconds": 0.7
  },
  {
-  "thesis_id": "CB.2",
-  "registry_id": "V3.10",
-  "label": "prop:aitchison",
-  "title": "the Aitchison geodesic is the KL-ball path, not the r=2 path",
-  "passed": true,
-  "summary": "KL-ball path off the geodesic by 2.0e-07; r=2 path by up to 0.34; second coordinate r=2 -4.7e-05, geodesic +1.4e-03",
-  "seconds": 0.1
- },
- {
   "thesis_id": "CB.3",
   "registry_id": "V3.5",
   "label": "obs:nonconvex",
@@ -477,24 +468,6 @@
   "seconds": 4.3
  },
  {
-  "thesis_id": "CB.7",
-  "registry_id": "V4.4",
-  "label": "prop:breakpoint",
-  "title": "the first breakpoint in closed form",
-  "passed": true,
-  "summary": "max|solver - closed form| = 5.97e-09 (want < 1e-7); eps1 <= eps_sat: True",
-  "seconds": 0.1
- },
- {
-  "thesis_id": "CB.8",
-  "registry_id": "V4.5",
-  "label": "prop:n3",
-  "title": "the n = 3 l1 path, both regimes",
-  "passed": true,
-  "summary": "max|solver - closed form| = 4.35e-09; max|sat_B1 - sat_case| = 1.1e-16",
-  "seconds": 0.1
- },
- {
   "thesis_id": "CB.9",
   "registry_id": "V4.6",
   "label": "sec:anat-endpoints",
@@ -502,15 +475,6 @@
   "passed": true,
   "summary": "n = 3: max|D_1 - 2 D_inf| = 8.9e-16 over 2000 vectors; max|x_1(eps) - x_inf(2 eps)| = 9.3e-09 over 1008 (nominal, radius) pairs; n = 4: max|D_1 - 2 D_inf| = 3.39",
   "seconds": 2.1
- },
- {
-  "thesis_id": "CB.10",
-  "registry_id": "V5.2",
-  "label": "sec:anat-face",
-  "title": "tightness, tied regime: the criterion is existential",
-  "passed": true,
-  "summary": "face test exact (off-diagonal 0); canonical vertex misses 102/400",
-  "seconds": 0.3
  },
  {
   "thesis_id": "CB.11",

@@ -327,7 +327,7 @@ def fig_geom(path=CODE / 'results' / 'v6_10.json', out='fig_geom.pdf'):
 def fig_sweep(out='fig_sweep.pdf'):
     """Chapter 6: held-out accuracy of the three members against strength eps / eps_c (eps_c the
     smallest exact collapse threshold over seeds), one panel per noise rate, mean over 16 seeds with
-    95% bands; the unpenalised model (solid grey) and the prototype rule (dashed) as reference lines.
+    95% bands; the unpenalised model (solid grey) as reference line.
     Data: the frozen noise_sweep.json (one-hot nominal), as in v2 Fig 7.2 and checks V7.4/V7.5."""
     from . import noise_sweep
     sw = noise_sweep.load_sweep()
@@ -340,7 +340,6 @@ def fig_sweep(out='fig_sweep.pdf'):
         _style(ax)
         a0 = np.array(R['D_1']['per_seed'], float)[:, 0]   # strength 0: the unpenalised model
         ax.axhline(a0.mean(), color=INK_MUTED, lw=0.9)
-        ax.axhline(R['prototype']['best'], color=INK, lw=0.9, ls=(0, (4, 2)))
         for r in MEMBERS:
             o = R[keys[r]]; g = np.array(o['grid']); A = np.array(o['per_seed'], float)
             live = (np.array(o['collapsed_frac']) == 0) & (g > 0)

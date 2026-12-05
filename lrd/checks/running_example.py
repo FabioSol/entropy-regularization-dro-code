@@ -217,20 +217,61 @@ def x5_3():
 @check('X5.4', 'chapter 5: held-out CIFAR-10H votes favor a confusion tail over a flat one, recomputed',
        'sec:shr-real')
 def x5_4():
-    """Reruns lrd.cifar_tail (20 random half-splits of each image's votes, about 3 s) and checks the
+    """Reruns lrd.cifar_tail (20 random half-splits of each image's votes, a few seconds) and checks the
     numbers chapter 5 prints: on the held-out votes that land on classes without a vote in the other
-    half, the confusion tail gives 1.4 (disagreement images) and 1.7 (near-unanimous) times the
-    probability per vote of the flat tail, and with the tail mass tuned for each, the confusion tail
-    has the lower held-out log-loss in 20 of 20 splits in both groups."""
+    half, the confusion tail gives 1.41 [1.34, 1.49] (disagreement images) and 1.67 [1.62, 1.72]
+    (near-unanimous) times the probability per vote of the flat tail (95% bootstrap over images), the
+    best tail mass is about 0.9 votes on the disagreement images, and with the mass tuned for each
+    shape the confusion tail wins in 20 of 20 splits in both groups."""
     import numpy as np
     from ..cifar_tail import run
     from ..paths import CODE
     T = run(np.load(CODE / 'data' / 'cifar10h-counts.npy'))
-    ratio = {g: round(float(np.exp(T[g]['shape_conf'] - T[g]['shape_flat'])), 1) for g in ('D', 'U')}
+    got = {g: (round(T[g]['shape_ratio'], 2), [round(x, 2) for x in T[g]['shape_ratio_ci95']]) for g in ('D', 'U')}
     wins = {g: (T[g]['shape_conf_wins'], T[g]['loss_conf_wins']) for g in ('D', 'U')}
-    ok = ratio == dict(D=1.4, U=1.7) and all(w == (20, 20) for w in wins.values())
-    return Result(passed=bool(ok), summary=f'per-vote probability ratio confusion/flat on unseen classes {ratio}; '
-                                           f'confusion wins (shape, tuned tail) {wins} of 20 splits')
+    ok = (got == dict(D=(1.41, [1.34, 1.49]), U=(1.67, [1.62, 1.72])) and round(T['D']['mass_conf'], 1) == 0.9
+          and all(w == (20, 20) for w in wins.values()))
+    return Result(passed=bool(ok), summary=f'per-vote probability ratio confusion/flat {got}; tuned mass (D) '
+                                           f'{T["D"]["mass_conf"]:.2f}; confusion wins {wins} of 20 splits')
+
+
+@check('X5.5', 'chapter 5: the family under the tail estimated from held-out votes, against tail_main.json',
+       'sec:shr-real')
+def x5_5():
+    """Reads cifar10h/tail_main.json and cifar10h/sensitivity.json (exploratory runs) and checks the numbers
+    chapter 5 prints for the truth with 0.9 pseudo-votes on the unvoted classes: the Euclidean member is
+    the best member at every N on the disagreement images, its ratio to oracle shrinkage is 1.011 at
+    N = 8, 0.976 [0.972, 0.980] at 32 and 0.959 [0.956, 0.963] at 256, below 0.98 from 32 on; with
+    radius and weight cross-fitted over images the member still beats shrinkage and both beat
+    add-one-half and Hausser-Strimmer; the bootstrap coverage radius loses to both; the tail share is
+    1.7% against a Good-Turing 1.9% (1.1% near-unanimous); the upper scenario (1.8) peaks at 6.1%; the
+    near-unanimous gain reaches 9.8% (best member); the slopes are -0.94, -0.78, -0.80."""
+    import json
+    from ..paths import CODE
+    S = json.load(open(CODE / 'cifar10h' / 'tail_main.json'))
+    V = json.load(open(CODE / 'cifar10h' / 'sensitivity.json'))
+    T, T2 = S['m=0.9'], S['m=1.8']
+    D, U = T['D'], T['U']
+    names = ['r=1', 'r=2', 'r=inf']
+    best_is_euclid = all(min(names, key=lambda m: D[m]['ratio'][i]) == 'r=2' for i in range(6))
+    e = D['r=2']
+    nums = (round(e['ratio'][0], 3), round(e['ratio'][2], 3), [round(x, 3) for x in e['ci90'][2]],
+            round(e['ratio'][5], 3), [round(x, 3) for x in e['ci90'][5]])
+    below = all(r < 0.98 for r in e['ratio'][2:])
+    cf = D['cross_fitted_ratio']
+    practical = (all(x < 1 for x in cf['r=2 - shrink']['mean'][2:]) and all(x < 1 for x in cf['r=2 - kt']['mean'])
+                 and all(x < 1 for x in cf['r=2 - hs']['mean']))
+    boot_loses = all(r['mean_diff'] > 0 for k in ('kt', 'hs') for r in D['bootstrap_radius'][f'r=2 at bootstrap radius - {k}'])
+    shares = (round(100 * T['tail_share']['D'], 1), round(100 * T['good_turing']['D'], 1), round(100 * T['good_turing']['U'], 1))
+    upper = round(100 * (1 - min(T2['D']['r=2']['ratio'])), 1)
+    unanim = round(100 * (1 - min(min(U[m]['ratio']) for m in names)), 1)
+    slopes = [round(V['conftail=0.9']['D'][m]['slope_16_256'], 2) for m in names]
+    ok = (best_is_euclid and nums == (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]) and below and practical
+          and boot_loses and shares == (1.7, 1.9, 1.1) and upper == 6.1 and unanim == 9.8
+          and slopes == [-0.94, -0.78, -0.8])
+    return Result(passed=bool(ok), summary=f'Euclidean best at every N {best_is_euclid}; ratios {nums}; cross-fitted '
+                                           f'{practical}; bootstrap radius loses {boot_loses}; shares {shares} %; upper '
+                                           f'{upper} %; near-unanimous {unanim} %; slopes {slopes}')
 
 
 @check('X7.1', 'chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration',
