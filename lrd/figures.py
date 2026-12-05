@@ -105,15 +105,19 @@ def fig_example(out='fig_example.pdf'):
     xpos = np.arange(len(classes))
     for i, (name, v, c) in enumerate(series):
         ax.bar(xpos + (i - 1) * (w + gap), v, width=w, color=c, label=name, linewidth=0)
-    for j in (0, 3):  # direct labels on the two classes the robust prediction changes
-        ax.annotate(f'{xs[j]:.2f}', (xpos[j] + (w + gap), xs[j]), xytext=(0, 2), textcoords='offset points',
-                    ha='center', va='bottom', fontsize=6.5, color=INK)
+    # direct labels on the two classes the robust prediction changes: cat's to the right of its bar,
+    # where the dog bars leave room (above it, the label would run into the taller neighbours)
+    xr = xpos[0] + (w + gap) + w / 2
+    ax.annotate(f'{xs[0]:.2f}', (xr, xs[0]), xytext=(2, 0), textcoords='offset points',
+                ha='left', va='center', fontsize=6.5, color=INK)
+    ax.annotate(f'{xs[3]:.2f}', (xpos[3] + (w + gap), xs[3]), xytext=(0, 2), textcoords='offset points',
+                ha='center', va='bottom', fontsize=6.5, color=INK)
     ax.set_xticks(xpos); ax.set_xticklabels(classes, fontsize=7.5, color=INK)
     ax.set_yticks([0, .25, .5]); ax.set_yticklabels(['0', '0.25', '0.5'])
     ax.set_ylim(0, 0.56)
     ax.set_ylabel('probability', color=INK, fontsize=7.5)
-    ax.legend(frameon=False, fontsize=6.5, loc='upper right', handlelength=1, handleheight=0.8,
-              labelcolor=INK)
+    ax.legend(frameon=False, fontsize=6.5, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=1,
+              handlelength=1, handleheight=0.8, labelcolor=INK)
     fig.savefig(figure(out), bbox_inches='tight')
     plt.close(fig)
     return dict(phat=phat.tolist(), ls=ls.round(4).tolist(), robust=np.round(xs, 6).tolist())
