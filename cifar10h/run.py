@@ -1,6 +1,6 @@
 """CIFAR-10H main run (PREREGISTRATION.md, section Design).  Writes cifar10h/results.npz.
 
-Run from code/:  PYTHONPATH=. python cifar10h/run.py
+Run from the repository root:  PYTHONPATH=. python cifar10h/run.py
 All training draws come from one generator, default_rng(2026), iterated image -> N -> draw, and are
 drawn up front so the parallel workers see exactly the pre-registered draws.  The Monte Carlo of
 the exact confidence radius and the bootstrap of the practical one use per-image child seeds of

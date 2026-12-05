@@ -1,6 +1,6 @@
 """Run the oracle comparison on a finer grid (lrd.fine_grid) and cache it for check X5.3 (C5.6).
 
-Run from the repository root:  python results/run_v6_10_fine.py      (writes results/v6_10_fine.json)
+Run from the repository root:  PYTHONPATH=. python results/run_v6_10_fine.py      (writes results/v6_10_fine.json)
 """
 import json
 import time

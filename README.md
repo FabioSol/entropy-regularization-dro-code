@@ -13,7 +13,8 @@ Python 3.12.
 
 ## Running
 
-From the root of the repository:
+From the root of the repository (`pytest` finds the package through `pytest.ini`; scripts need
+`PYTHONPATH=.`):
 
     pytest              # unit tests and fast checks, about two minutes
     pytest --runslow    # every check, about five hours on a laptop
@@ -25,8 +26,8 @@ A single check by its thesis identifier:
 
 The full verification index (Appendix D, Table D.1):
 
-    python results/run_index.py        # writes results/index.json
-    python results/make_index_tex.py   # writes results/appD_index.tex (or $LRD_INDEX_TEX)
+    PYTHONPATH=. python results/run_index.py        # writes results/index.json
+    PYTHONPATH=. python results/make_index_tex.py   # writes results/appD_index.tex (or $LRD_INDEX_TEX)
 
 Figures are written to `figures/`, or to the directory in `$LRD_FIGURES`.
 

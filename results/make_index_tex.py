@@ -3,7 +3,7 @@
 Output: results/appD_index.tex, or the path in the LRD_INDEX_TEX environment variable.
 
 Descriptions are in the thesis's v3 terms; the code's check titles use older vocabulary.
-Run from code/:  python results/make_index_tex.py
+Run from the repository root:  PYTHONPATH=. python results/make_index_tex.py
 """
 import json
 import os

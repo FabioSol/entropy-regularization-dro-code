@@ -13,7 +13,7 @@ The images (strata D and U) are those of the main run.  For each truth the train
 default_rng(2026), iterated image -> N -> draw as in run.py, so the vote-share truth reuses the
 pre-registered draws exactly.  The bootstrap radius (P4) is not recomputed.
 
-Run from code/:  PYTHONPATH=. python cifar10h/sensitivity.py      (writes cifar10h/sensitivity.json)
+Run from the repository root:  PYTHONPATH=. python cifar10h/sensitivity.py      (writes cifar10h/sensitivity.json)
 """
 import json
 import sys

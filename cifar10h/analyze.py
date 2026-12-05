@@ -1,6 +1,6 @@
 """CIFAR-10H analysis: P1-P5 of PREREGISTRATION.md, from cifar10h/results.npz.  Writes summary.json.
 
-Run from code/:  PYTHONPATH=. python cifar10h/analyze.py
+Run from the repository root:  PYTHONPATH=. python cifar10h/analyze.py
 """
 import json
 

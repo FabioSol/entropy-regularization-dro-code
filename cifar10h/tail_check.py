@@ -1,6 +1,6 @@
 """Held-out test of the tail of CIFAR-10H truths (lrd.cifar_tail; exploratory, 2026-12-05).
 
-Run from the repository root:  python cifar10h/tail_check.py      (writes cifar10h/tail_check.json)
+Run from the repository root:  PYTHONPATH=. python cifar10h/tail_check.py      (writes cifar10h/tail_check.json)
 """
 import json
 import time

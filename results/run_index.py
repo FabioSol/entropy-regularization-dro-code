@@ -1,6 +1,6 @@
 """Run every check the thesis cites (lrd.checks.ids) and write the Appendix D verification index.
 
-Run from code/:  PYTHONPATH=. python results/run_index.py   (about 90 min; slow checks included)
+Run from the repository root:  PYTHONPATH=. python results/run_index.py   (about 90 min; slow checks included)
 Writes results/index.json (ids, pass flag, one-line summary, seconds); results/make_index_tex.py
 then turns it into the Appendix D table.
 """

@@ -1,6 +1,6 @@
 """Fig 1.2's data (risk curves on the running example, r = 2), from the same function as check X1.2.
 
-Run from code/:  PYTHONPATH=. python results/run_risk_curves.py   -> results/risk_curves.json
+Run from the repository root:  PYTHONPATH=. python results/run_risk_curves.py   -> results/risk_curves.json
 """
 import json
 
