@@ -243,6 +243,15 @@
   "seconds": 78.0
  },
  {
+  "thesis_id": "C5.7",
+  "registry_id": "X5.4",
+  "label": "sec:shr-real",
+  "title": "chapter 5: held-out CIFAR-10H votes favor a confusion tail over a flat one, recomputed",
+  "passed": true,
+  "summary": "per-vote probability ratio confusion/flat on unseen classes {'D': 1.4, 'U': 1.7}; confusion wins (shape, tuned tail) {'D': (20, 20), 'U': (20, 20)} of 20 splits",
+  "seconds": 3.0
+ },
+ {
   "thesis_id": "C6.1",
   "registry_id": "V7.1",
   "label": "eq:noise",

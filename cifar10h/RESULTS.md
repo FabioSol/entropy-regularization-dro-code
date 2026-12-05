@@ -162,3 +162,20 @@ the confusion tail U's ratios lie in 0.977-1.050.
 - P3 holds for the vote and confusion truths and fails for flat tails, where the members beat tuned
   shrinkage by up to 28% in D and 64% in U. A flat tail matches the box and l1 estimators, which
   raise every unseen class to a common floor and take mass from the largest classes.
+
+## Held-out test of the tail (2026-12-05, exploratory)
+
+The sensitivity analysis made the answer to P3 depend on the tail, and the judgment that the
+confusion tail is the more plausible truth came after those results. To test it on evidence that
+involves no estimator, `tail_check.py` (lrd.cifar_tail) splits each image's votes at random into two
+halves, 20 times, and asks which tail built from half A better predicts the half-B votes that land on
+classes with no vote in A. Output: `tail_check.json`; check X5.4 (C5.7) recomputes it.
+
+| group | log-prob per unseen-class vote, flat / confusion | ratio | tuned tail-only held-out log-loss, flat / confusion | confusion better |
+|---|---|---|---|---|
+| D | −1.917 / −1.572 | 1.4× | 0.8098 / 0.7984 | 20/20 splits (both scores) |
+| U | −2.149 / −1.637 | 1.7× | 0.1316 / 0.1248 | 20/20 splits (both scores) |
+
+The tuned tail mass is about 0.9 votes (D) and 0.3 (U) out of ~25. The votes favor a tail that
+follows the confusions, under which P3 holds on D. They do not validate the exact confusion truth of
+`sensitivity.py`, which also spreads its pseudo-votes over the voted classes.

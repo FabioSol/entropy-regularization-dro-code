@@ -214,6 +214,25 @@ def x5_3():
                                            f"max drift from stored {drift:.1e}")
 
 
+@check('X5.4', 'chapter 5: held-out CIFAR-10H votes favor a confusion tail over a flat one, recomputed',
+       'sec:shr-real')
+def x5_4():
+    """Reruns lrd.cifar_tail (20 random half-splits of each image's votes, about 3 s) and checks the
+    numbers chapter 5 prints: on the held-out votes that land on classes without a vote in the other
+    half, the confusion tail gives 1.4 (disagreement images) and 1.7 (near-unanimous) times the
+    probability per vote of the flat tail, and with the tail mass tuned for each, the confusion tail
+    has the lower held-out log-loss in 20 of 20 splits in both groups."""
+    import numpy as np
+    from ..cifar_tail import run
+    from ..paths import CODE
+    T = run(np.load(CODE / 'data' / 'cifar10h-counts.npy'))
+    ratio = {g: round(float(np.exp(T[g]['shape_conf'] - T[g]['shape_flat'])), 1) for g in ('D', 'U')}
+    wins = {g: (T[g]['shape_conf_wins'], T[g]['loss_conf_wins']) for g in ('D', 'U')}
+    ok = ratio == dict(D=1.4, U=1.7) and all(w == (20, 20) for w in wins.values())
+    return Result(passed=bool(ok), summary=f'per-vote probability ratio confusion/flat on unseen classes {ratio}; '
+                                           f'confusion wins (shape, tuned tail) {wins} of 20 splits')
+
+
 @check('X7.1', 'chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration',
        'tab:guarantee')
 def x7_1():

@@ -44,6 +44,7 @@ THESIS_IDS = [
     ('C5.4', 'X5.1', 'sec:shr-real'),
     ('C5.5', 'X5.2', 'sec:shr-real'),
     ('C5.6', 'X5.3', 'sec:shr-oracle'),
+    ('C5.7', 'X5.4', 'sec:shr-real'),
     # Chapter 6
     ('C6.1', 'V7.1', 'eq:noise'),
     ('C6.2', 'V7.2', 'cor:noise'),
