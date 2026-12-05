@@ -194,18 +194,25 @@ def x5_2():
                           f'gains {gain} %, slopes {min(fsl):.2f} to {max(fsl):.2f}')
 
 
-@check('X5.3', 'chapter 5: the oracle comparison on a finer grid, against the committed v6_10_fine.json',
-       'sec:shr-oracle')
+@check('X5.3', 'chapter 5: the oracle comparison on a finer grid, recomputed', 'sec:shr-oracle', slow=True)
 def x5_3():
-    """Reads results/v6_10_fine.json (written by results/run_v6_10_fine.py) and checks the numbers
-    chapter 5 prints: no setting below 0.98, the ratio range 1.004 to 1.113, no optimum on a grid edge."""
+    """Reruns lrd.fine_grid (about a minute on 8 processes) and checks the numbers chapter 5 prints:
+    no setting below 0.98, the ratio range 1.004 to 1.113, no optimum on a grid edge.  Also compares
+    every per-setting ratio with the committed results/v6_10_fine.json, to 1e-6 (the Euclidean member
+    goes through a numerical solver, so bit equality across machines is not expected)."""
     import json
+    from ..fine_grid import run
     from ..paths import CODE
-    F = json.load(open(CODE / 'results' / 'v6_10_fine.json'))
+    F = run()
+    stored = json.load(open(CODE / 'results' / 'v6_10_fine.json'))
+    drift = max(abs(a['ratio'] - b['ratio']) for a, b in zip(F['cells'], stored['cells']))
     rng = (round(F['ratio_min'], 3), round(F['ratio_max'], 3))
-    ok = F['wins_over_2pct'] == 0 and rng == (1.004, 1.113) and not F['any_edge'] and len(F['cells']) == 18
-    return Result(passed=bool(ok), summary=f"finer grid: wins over 2% {F['wins_over_2pct']}/18, ratio in {rng}, "
-                                           f"edge minima {F['any_edge']}")
+    ok = (F['wins_over_2pct'] == 0 and rng == (1.004, 1.113) and not F['any_edge'] and len(F['cells']) == 18
+          and drift < 1e-6)
+    return Result(passed=bool(ok), summary=f"finer grid, recomputed: wins over 2% {F['wins_over_2pct']}/18, "
+                                           f"ratio in {rng}, edge minima {F['any_edge']}; "
+                                           f"max drift from stored {drift:.1e}")
+
 
 @check('X7.1', 'chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration',
        'tab:guarantee')

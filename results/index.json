@@ -237,10 +237,10 @@
   "thesis_id": "C5.6",
   "registry_id": "X5.3",
   "label": "sec:shr-oracle",
-  "title": "chapter 5: the oracle comparison on a finer grid, against the committed v6_10_fine.json",
+  "title": "chapter 5: the oracle comparison on a finer grid, recomputed",
   "passed": true,
-  "summary": "finer grid: wins over 2% 0/18, ratio in (1.004, 1.113), edge minima False",
-  "seconds": 0.0
+  "summary": "finer grid, recomputed: wins over 2% 0/18, ratio in (1.004, 1.113), edge minima False; max drift from stored 0.0e+00",
+  "seconds": 78.0
  },
  {
   "thesis_id": "C6.1",

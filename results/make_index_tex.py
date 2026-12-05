@@ -35,7 +35,7 @@ DESC = {
  'C5.3': 'Removable excess risk, family against shrinkage',
  'C5.4': 'Every CIFAR-10H number in the text',
  'C5.5': 'CIFAR-10H sensitivity: extended grid and smoothed truths',
- 'C5.6': 'Oracle comparison on a finer grid',
+ 'C5.6': 'Oracle comparison on a finer grid, recomputed',
  'C6.1': 'Symmetric noise gives $\\phat$ on the line to $u$',
  'C6.2': 'Closed-form solution path under symmetric noise',
  'C6.3': 'The worst case lies toward more noise',

@@ -16,7 +16,7 @@ Python 3.12.
 From the root of the repository:
 
     pytest              # unit tests and fast checks, about two minutes
-    pytest --runslow    # every check, about ninety minutes on a laptop
+    pytest --runslow    # every check, about five hours on a laptop
 
 A single check by its thesis identifier:
 
@@ -42,3 +42,8 @@ Figures are written to `figures/`, or to the directory in `$LRD_FIGURES`.
 - `results/`: scripts that cache the data of the slower figures and build the verification index.
 - `data/`: CIFAR-10H vote counts (CC BY-NC-SA 4.0, see `data/README.md`).
 - `noise_sweep.json`: the stored label-noise sweep (several hours to regenerate; check C6.10 confirms it).
+
+## License
+
+The code is released under the MIT License (`LICENSE`). The CIFAR-10H vote counts in `data/` are not
+covered by it: they are distributed under CC BY-NC-SA 4.0 by their authors (`data/LICENSE.txt`).
