@@ -241,9 +241,8 @@ def x5_5():
     """Reads cifar10h/tail_main.json and cifar10h/sensitivity.json (exploratory runs) and checks the numbers
     chapter 5 prints for the truth with 0.9 pseudo-votes on the unvoted classes: the Euclidean member is
     the best member at every N on the disagreement images, its ratio to oracle shrinkage is 1.011 at
-    N = 8, 0.976 [0.972, 0.980] at 32 and 0.959 [0.956, 0.963] at 256, below 0.98 from 32 on; with
-    radius and weight cross-fitted over images the member still beats shrinkage and both beat
-    add-one-half and Hausser-Strimmer; the bootstrap coverage radius loses to both; the tail share is
+    N = 8, 0.976 [0.972, 0.980] at 32 and 0.959 [0.956, 0.963] at 256, below 0.98 from 32 on; the
+    bootstrap coverage radius loses to add-one-half and Hausser-Strimmer; the tail share is
     1.7% against a Good-Turing 1.9% (1.1% near-unanimous); the upper scenario (1.8) peaks at 6.1%; the
     near-unanimous gain reaches 9.8% (best member); the slopes are -0.94, -0.78, -0.80."""
     import json
@@ -258,20 +257,41 @@ def x5_5():
     nums = (round(e['ratio'][0], 3), round(e['ratio'][2], 3), [round(x, 3) for x in e['ci90'][2]],
             round(e['ratio'][5], 3), [round(x, 3) for x in e['ci90'][5]])
     below = all(r < 0.98 for r in e['ratio'][2:])
-    cf = D['cross_fitted_ratio']
-    practical = (all(x < 1 for x in cf['r=2 - shrink']['mean'][2:]) and all(x < 1 for x in cf['r=2 - kt']['mean'])
-                 and all(x < 1 for x in cf['r=2 - hs']['mean']))
     boot_loses = all(r['mean_diff'] > 0 for k in ('kt', 'hs') for r in D['bootstrap_radius'][f'r=2 at bootstrap radius - {k}'])
     shares = (round(100 * T['tail_share']['D'], 1), round(100 * T['good_turing']['D'], 1), round(100 * T['good_turing']['U'], 1))
     upper = round(100 * (1 - min(T2['D']['r=2']['ratio'])), 1)
     unanim = round(100 * (1 - min(min(U[m]['ratio']) for m in names)), 1)
     slopes = [round(V['conftail=0.9']['D'][m]['slope_16_256'], 2) for m in names]
-    ok = (best_is_euclid and nums == (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]) and below and practical
+    ok = (best_is_euclid and nums == (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]) and below
           and boot_loses and shares == (1.7, 1.9, 1.1) and upper == 6.1 and unanim == 9.8
           and slopes == [-0.94, -0.78, -0.8])
-    return Result(passed=bool(ok), summary=f'Euclidean best at every N {best_is_euclid}; ratios {nums}; cross-fitted '
-                                           f'{practical}; bootstrap radius loses {boot_loses}; shares {shares} %; upper '
+    return Result(passed=bool(ok), summary=f'Euclidean best at every N {best_is_euclid}; ratios {nums}; '
+                                           f'bootstrap radius loses {boot_loses}; shares {shares} %; upper '
                                            f'{upper} %; near-unanimous {unanim} %; slopes {slopes}')
+
+
+@check('X5.6', 'chapter 5: a radius chosen from held-out votes, against practical.json', 'sec:shr-real')
+def x5_6():
+    """Reads cifar10h/practical.json (cifar10h/practical.py: one radius or weight per dataset and N,
+    chosen by the log-loss on held-out votes within each image, two folds) and checks the numbers
+    chapter 5 prints for the disagreement images: under the estimated tail the Euclidean member gains
+    4.7% (64 votes) and 3.8% (128) over shrinkage chosen the same way and is 2.5% to 14.5% worse up to 32
+    votes; on the vote shares it is worse at four of the six N; shrinkage chosen this way beats
+    add-one-half by 33% to 55% on the vote shares and by 6% to 41% up to 128 votes under the tail."""
+    import json
+    from ..paths import CODE
+    S = json.load(open(CODE / 'cifar10h' / 'practical.json'))
+    T, V = S['conftail=0.9']['D'], S['votes']['D']
+    e = T['r=2 / shrink']['ratio']
+    gains = (round(100 * (1 - e[3]), 1), round(100 * (1 - e[4]), 1))
+    worse = (round(100 * (min(e[:3]) - 1), 1), round(100 * (max(e[:3]) - 1), 1))
+    votes_worse = sum(x > 1 for x in V['r=2 / shrink']['ratio'])
+    kt_v = (round(100 * (1 - max(V['shrink / kt']['ratio']))), round(100 * (1 - min(V['shrink / kt']['ratio']))))
+    kt_t = (round(100 * (1 - max(T['shrink / kt']['ratio'][:5]))), round(100 * (1 - min(T['shrink / kt']['ratio'][:5]))))
+    ok = gains == (4.7, 3.8) and worse == (2.5, 14.5) and votes_worse == 4 and kt_v == (33, 55) and kt_t == (6, 41)
+    return Result(passed=bool(ok), summary=f'tail: Euclidean gains {gains} % at 64/128, worse {worse} % up to 32; votes: '
+                                           f'worse at {votes_worse}/6 N; shrinkage beats add-one-half by {kt_v} % '
+                                           f'(votes) and {kt_t} % (tail, N <= 128)')
 
 
 @check('X7.1', 'chapter 7: the guarantee on the running example (Table 7.1) and the one-hot illustration',

@@ -207,3 +207,25 @@ Stratum D, m = 0.9, Euclidean member (best member at every N) over oracle shrink
 - **Slopes** of ε* are −0.94, −0.78, −0.80 (box, Euclidean, l1), inside the expected range; this does
   not turn the pre-registered miss into a hit.
 - Results at N = 128 and 256 exceed the ~51 votes behind each truth and rest most on the tail assumption.
+
+## A radius chosen from held-out votes (2026-12-06, exploratory)
+
+A review pointed out that the cross-fitted comparison of `tail_main.py` chooses the radius by excess
+risk against the truth, an oracle at the dataset level. `practical.py` chooses one radius (members) or
+weight (shrinkage) per group and N by the log-loss on held-out votes within each image (two folds),
+then scores the full-sample fit against the truth; 90% intervals over images re-choose both. Output:
+`practical.json`; check X5.6 (C5.9).
+
+Stratum D, Euclidean member over shrinkage chosen the same way:
+
+| truth | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|
+| vote shares | 1.027 | 1.056 | 1.069 | 0.995 | 1.018 | 0.948 [0.944, 1.027] |
+| estimated tail (0.9) | 1.145 | 1.025 | 1.042 | 0.953 | 0.962 | 0.991 |
+
+- The oracle gain of the Euclidean member (2-4% from 32 votes) survives only at 64 and 128 votes under
+  the estimated tail and not on the vote shares.
+- Shrinkage with one weight chosen this way beats add-one-half by 33-55% (vote shares) and by 6-41% up
+  to 128 votes under the tail (add-one-half is 3.7% better at 256). Against Hausser-Strimmer it is mixed
+  on the vote shares (0.95-1.08) and 10-19% better under the tail.
+- Two folds tune on half-size samples, which favors larger radii and weights for both methods alike.

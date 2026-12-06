@@ -38,6 +38,7 @@ DESC = {
  'C5.6': 'Oracle comparison on a finer grid, recomputed',
  'C5.7': 'Held-out CIFAR-10H votes favor the confusion tail',
  'C5.8': 'CIFAR-10H under the tail estimated from held-out votes',
+ 'C5.9': 'CIFAR-10H with a radius chosen from held-out votes',
  'C6.1': 'Symmetric noise gives $\\phat$ on the line to $u$',
  'C6.2': 'Closed-form solution path under symmetric noise',
  'C6.3': 'The worst case lies toward more noise',
@@ -93,7 +94,8 @@ if __name__ == '__main__':
             r'    \bottomrule', r'  \end{tabular}',
             r'  \caption[Verification index, by chapter.]{Verification index, by chapter: the number of checks,',
             r'    the number that pass in the last run of all checks, and their run time on a laptop. The',
-            r'    index with one row per check is \texttt{results/INDEX.md} of the code repository.',
+            r'    index with one row per check is \texttt{results/INDEX.md} of the code repository. Identifiers',
+            r'    skip the numbers of checks whose material is no longer in the thesis.',
             r'    \protect\label{tab:index}}', r'\end{table}']
     open(os.environ.get('LRD_INDEX_TEX', 'results/appD_index.tex'), 'w').write('\n'.join(out) + '\n')
     # results/INDEX.md: one row per check

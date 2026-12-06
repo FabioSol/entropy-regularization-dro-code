@@ -257,7 +257,16 @@
   "label": "sec:shr-real",
   "title": "chapter 5: the family under the tail estimated from held-out votes, against tail_main.json",
   "passed": true,
-  "summary": "Euclidean best at every N True; ratios (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]); cross-fitted True; bootstrap radius loses True; shares (1.7, 1.9, 1.1) %; upper 6.1 %; near-unanimous 9.8 %; slopes [-0.94, -0.78, -0.8]",
+  "summary": "Euclidean best at every N True; ratios (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]); bootstrap radius loses True; shares (1.7, 1.9, 1.1) %; upper 6.1 %; near-unanimous 9.8 %; slopes [-0.94, -0.78, -0.8]",
+  "seconds": 0.0
+ },
+ {
+  "thesis_id": "C5.9",
+  "registry_id": "X5.6",
+  "label": "sec:shr-real",
+  "title": "chapter 5: a radius chosen from held-out votes, against practical.json",
+  "passed": true,
+  "summary": "tail: Euclidean gains (4.7, 3.8) % at 64/128, worse (2.5, 14.5) % up to 32; votes: worse at 4/6 N; shrinkage beats add-one-half by (33, 55) % (votes) and (6, 41) % (tail, N <= 128)",
   "seconds": 0.0
  },
  {
