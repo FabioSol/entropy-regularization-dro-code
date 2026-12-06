@@ -7,7 +7,7 @@ CA/CB/CC for Appendices A-C. Each entry is (thesis_id, registry_id, label of the
 Checks not listed back content cut from v2 (V3.3 non-monotone center, V4.8 gap decay, V4.9 near-endpoint
 gap), content cut from v3 in the scope pass of 2026-12-05 (V7.9 anisotropic classes and the prototype
 rule, V3.10 Aitchison identity, V4.4 first breakpoints, V4.5 three-class path, V5.2 tightness under
-ties; formerly C6.9, CB.2, CB.7, CB.8, CB.10), or are internal consistency tests (VB.2); they stay in
+ties, V7.8 the margin-based label smoothing arm; formerly C6.8, C6.9, CB.2, CB.7, CB.8, CB.10), or are internal consistency tests (VB.2); they stay in
 the code and the test suite.
 
     from lrd.checks.ids import run
@@ -58,7 +58,6 @@ THESIS_IDS = [
     ('C6.5', 'V7.5', 'tab:sweep'),
     ('C6.6', 'V7.6', 'sec:lab-sweep'),
     ('C6.7', 'V7.7', 'tab:strengths'),
-    ('C6.8', 'V7.8', 'tab:sweep'),
     ('C6.10', 'V7.10', 'fig:sweep'),
     # Chapter 7
     ('C7.1', 'V5.1', 'sec:guar-valid'),

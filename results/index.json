@@ -333,15 +333,6 @@
   "seconds": 0.0
  },
  {
-  "thesis_id": "C6.8",
-  "registry_id": "V7.8",
-  "label": "tab:sweep",
-  "title": "MbLS (m = 0), a general-G member, is a distinct member below the box",
-  "passed": true,
-  "summary": "MbLS (m = 0), a non-norm general-G member, is a distinct member below the box (the gap growing with noise) that overshoots calibration like the norm-ball members; a real member ok, below the box ok, overshoots ok",
-  "seconds": 96.9
- },
- {
   "thesis_id": "C6.10",
   "registry_id": "V7.10",
   "label": "fig:sweep",

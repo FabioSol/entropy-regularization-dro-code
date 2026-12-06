@@ -46,7 +46,6 @@ DESC = {
  'C6.5': 'Label-noise sweep: accuracy of every arm',
  'C6.6': 'Calibration under two selection rules',
  'C6.7': 'Chosen strength, collapse threshold, covering radius',
- 'C6.8': 'Margin-based label smoothing as a member',
  'C6.10': 'The stored sweep reproduces from the code',
  'C7.1': 'The bound is never below the exact worst case',
  'C7.2': 'Tightness criterion without ties',
