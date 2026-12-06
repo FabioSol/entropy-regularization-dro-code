@@ -53,6 +53,7 @@ DESC = {
  'C7.4': 'Tightness for the Euclidean ball',
  'C7.5': 'The guarantee on the running example',
  'C7.6': 'One-hot tightness equals correct classification',
+ 'C7.7': 'Tightness under ties: face against vertex',
  'CA.1': 'Hessian bounded at a single center entry',
  'CA.2': 'Uniform second-order remainder',
  'CA.3': 'Fitted slopes of the two radii',

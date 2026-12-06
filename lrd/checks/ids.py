@@ -6,8 +6,7 @@ CA/CB/CC for Appendices A-C. Each entry is (thesis_id, registry_id, label of the
 
 Checks not listed back content cut from v2 (V3.3 non-monotone center, V4.8 gap decay, V4.9 near-endpoint
 gap), content cut from v3 in the scope pass of 2026-12-05 (V7.9 anisotropic classes and the prototype
-rule, V3.10 Aitchison identity, V4.4 first breakpoints, V4.5 three-class path, V5.2 tightness under
-ties, V7.8 the margin-based label smoothing arm; formerly C6.8, C6.9, CB.2, CB.7, CB.8, CB.10), or are internal consistency tests (VB.2); they stay in
+rule, V3.10 Aitchison identity, V4.4 first breakpoints, V4.5 three-class path, V7.8 the margin-based label smoothing arm; formerly C6.8, C6.9, CB.2, CB.7, CB.8, CB.10), or are internal consistency tests (VB.2); they stay in
 the code and the test suite.
 
     from lrd.checks.ids import run
@@ -66,6 +65,7 @@ THESIS_IDS = [
     ('C7.4', 'V5.4', 'prop:tightness'),
     ('C7.5', 'X7.1', 'tab:guarantee'),
     ('C7.6', 'V5.6', 'prop:onehot'),
+    ('C7.7', 'V5.2', 'sec:guar-tight'),
     # Appendix A
     ('CA.1', 'V6.11', 'lem:hessian'),
     ('CA.2', 'V6.14', 'lem:remainder'),

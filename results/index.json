@@ -396,6 +396,15 @@
   "seconds": 0.7
  },
  {
+  "thesis_id": "C7.7",
+  "registry_id": "V5.2",
+  "label": "sec:guar-tight",
+  "title": "tightness, tied regime: the criterion is existential",
+  "passed": true,
+  "summary": "face test exact (off-diagonal 0); canonical vertex misses 102/400",
+  "seconds": 0.3
+ },
+ {
   "thesis_id": "CA.1",
   "registry_id": "V6.11",
   "label": "lem:hessian",
