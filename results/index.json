@@ -227,7 +227,7 @@
  {
   "thesis_id": "C5.5",
   "registry_id": "X5.2",
-  "label": "sec:shr-real",
+  "label": "app:cifar",
   "title": "chapter 5: the CIFAR-10H sensitivity numbers, against the committed sensitivity.json",
   "passed": true,
   "summary": "votes slopes [-2.22, -2.16, -2.1], excess@256 [1226, 610] %, P5 r=2 (6.6, 5.6); coverage excess at 64 50-293 %; conf ratios (1.004, 1.085), slopes [-1.32, -1.23, -1.19]; flat-tail gains {'D': 28, 'U': 64} %, slopes -0.83 to -0.56",
@@ -245,7 +245,7 @@
  {
   "thesis_id": "C5.7",
   "registry_id": "X5.4",
-  "label": "sec:shr-real",
+  "label": "sec:shr-tail",
   "title": "chapter 5: held-out CIFAR-10H votes favor a confusion tail over a flat one, recomputed",
   "passed": true,
   "summary": "per-vote probability ratio confusion/flat {'D': (1.41, [1.34, 1.49]), 'U': (1.67, [1.62, 1.72])}; tuned mass (D) 0.91; confusion wins {'D': (20, 20), 'U': (20, 20)} of 20 splits",
@@ -254,7 +254,7 @@
  {
   "thesis_id": "C5.8",
   "registry_id": "X5.5",
-  "label": "sec:shr-real",
+  "label": "sec:shr-tail",
   "title": "chapter 5: the family under the tail estimated from held-out votes, against tail_main.json",
   "passed": true,
   "summary": "Euclidean best at every N True; ratios (1.011, 0.976, [0.972, 0.98], 0.959, [0.956, 0.963]); bootstrap radius loses True; shares (1.7, 1.9, 1.1) %; upper 6.1 %; near-unanimous 9.8 %; slopes [-0.94, -0.78, -0.8]",
@@ -263,7 +263,7 @@
  {
   "thesis_id": "C5.9",
   "registry_id": "X5.6",
-  "label": "sec:shr-real",
+  "label": "sec:shr-tail",
   "title": "chapter 5: a radius chosen from held-out votes, against practical.json",
   "passed": true,
   "summary": "tail: Euclidean gains (4.7, 3.8) % at 64/128, worse (2.5, 14.5) % up to 32; votes: worse at 4/6 N; shrinkage beats add-one-half by (33, 55) % (votes) and (6, 41) % (tail, N <= 128)",
